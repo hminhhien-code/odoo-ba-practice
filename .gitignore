@@ -1,0 +1,17 @@
+# Odoo 20.0 source: an untouched clone of github.com/odoo/odoo (see README)
+/Source code/
+# Third-party question bank app (github.com/vietgameplay/sathachlaixe)
+/sathachlaixe/
+# Large source PDFs
+*.pdf
+
+# Local config and secrets
+odoo.conf
+.env*
+.claude/
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
