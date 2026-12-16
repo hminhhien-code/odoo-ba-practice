@@ -1,0 +1,85 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * survey_answer_review
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: survey_answer_review
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.survey_question_form
+msgid "Explain why the answer is correct"
+msgstr "Giải thích vì sao đáp án đúng"
+
+#. module: survey_answer_review
+#: model:ir.model.fields,field_description:survey_answer_review.field_survey_question__explanation
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.question_explanation
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.survey_question_form
+msgid "Explanation"
+msgstr "Giải thích"
+
+#. module: survey_answer_review
+#: model:ir.model.fields,help:survey_answer_review.field_survey_survey__review_survey_id
+msgid ""
+"Survey in which participants retake the questions they got wrong here. It "
+"can be this survey itself. Questions of two surveys are matched on their "
+"reference."
+msgstr ""
+"Bài khảo sát để người làm ôn lại các câu đã sai ở bài này. Có thể chọn chính "
+"bài này. Câu hỏi ở hai bài được ghép với nhau theo mã tham chiếu."
+
+#. module: survey_answer_review
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.no_wrong_answer
+msgid "No wrong answer to review"
+msgstr "Không có câu sai nào cần ôn"
+
+#. module: survey_answer_review
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.no_wrong_answer
+msgid "Practice new questions"
+msgstr "Luyện tập câu mới"
+
+#. module: survey_answer_review
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.no_wrong_answer
+msgid ""
+"Questions you get wrong will be listed here until you answer them correctly."
+msgstr "Các câu bạn làm sai sẽ nằm ở đây cho đến khi bạn trả lời đúng."
+
+#. module: survey_answer_review
+#: model:ir.model.fields,help:survey_answer_review.field_survey_question__reference
+msgid ""
+"Questions with the same reference in different surveys are the same question."
+msgstr "Các câu có cùng mã ở những bài khác nhau được xem là cùng một câu hỏi."
+
+#. module: survey_answer_review
+#: model:ir.model.fields,field_description:survey_answer_review.field_survey_question__reference
+msgid "Reference"
+msgstr "Mã câu hỏi"
+
+#. module: survey_answer_review
+#: model_terms:ir.ui.view,arch_db:survey_answer_review.survey_fill_form_done
+msgid "Retake wrong answers"
+msgstr "Ôn câu sai"
+
+#. module: survey_answer_review
+#: model:ir.model.fields,field_description:survey_answer_review.field_survey_survey__review_survey_id
+msgid "Review Wrong Answers In"
+msgstr "Ôn câu sai bằng bài"
+
+#. module: survey_answer_review
+#: model:ir.model.fields,help:survey_answer_review.field_survey_question__explanation
+msgid "Shown with the correct answer, once the participant has answered."
+msgstr "Hiện cùng đáp án đúng, sau khi người làm đã trả lời."
+
+#. module: survey_answer_review
+#. odoo-python
+#: code:addons/survey_answer_review/models/survey_survey.py:0
+msgid ""
+"Wrong answers cannot be reviewed in \"%(survey)s\": it must pick random "
+"questions, show one question per page and not be a certification."
+msgstr ""
+"Không thể ôn câu sai bằng bài \"%(survey)s\": bài này phải chọn câu hỏi ngẫu "
+"nhiên, hiện mỗi trang một câu và không phải là bài chứng nhận."

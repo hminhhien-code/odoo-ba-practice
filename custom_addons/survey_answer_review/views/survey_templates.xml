@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="question_explanation" name="Survey: answer explanation">
+        <div class="o_survey_explanation alert alert-info mt-3 mb-0" role="note">
+            <div class="fw-bold">Explanation</div>
+            <div t-out="question.explanation" class="text-break" style="white-space: pre-line"/>
+        </div>
+    </template>
+
+    <template id="survey_page_print" inherit_id="survey.survey_page_print">
+        <xpath expr="//div[@t-att-id='question.id']/div[hasclass('o_survey_question_error')]" position="before">
+            <t t-if="scoring_display_correction and answer.state == 'done' and question.explanation"
+                t-call="survey_answer_review.question_explanation"/>
+        </xpath>
+    </template>
+
+    <template id="survey_fill_form_done" inherit_id="survey.survey_fill_form_done">
+        <xpath expr="//a[hasclass('o_survey_review')]" position="after">
+            <t t-if="survey.review_survey_id and answer.partner_id and not answer.test_entry">
+                <t t-set="wrong_question_count"
+                    t-value="len(survey.review_survey_id._get_wrongly_answered_questions(answer.partner_id))"/>
+                <t t-set="retake_label">Retake wrong answers</t>
+                <a t-if="wrong_question_count"
+                    role="button"
+                    class="o_survey_review_wrong btn btn-light w-100 w-md-auto"
+                    t-attf-href="/survey/review/#{survey.access_token}">
+                    <i class="oi oi-fw me-2" data-icon="refresh" aria-hidden="true"/><t t-out="retake_label"/> (<t t-out="wrong_question_count"/>)
+                </a>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="no_wrong_answer" name="Survey: no wrong answer to review">
+        <t t-call="survey.layout">
+            <div class="wrap">
+                <div class="o_survey_no_wrong_answer o_container_small">
+                    <div class="border rounded mt-5 p-5 bg-body text-center">
+                        <h1 class="h3">No wrong answer to review</h1>
+                        <p>Questions you get wrong will be listed here until you answer them correctly.</p>
+                        <a class="btn btn-primary" t-attf-href="/survey/start/#{survey.access_token}">Practice new questions</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

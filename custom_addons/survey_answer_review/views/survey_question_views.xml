@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="survey_question_form" model="ir.ui.view">
+        <field name="name">survey.question.view.form.inherit.answer.review</field>
+        <field name="model">survey.question</field>
+        <field name="inherit_id" ref="survey.survey_question_form"/>
+        <field name="arch" type="xml">
+            <page name="answers" position="after">
+                <page string="Explanation" name="explanation" invisible="is_page or scoring_type == 'no_scoring'">
+                    <group>
+                        <field name="explanation" placeholder="Explain why the answer is correct"/>
+                        <field name="reference"/>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>
