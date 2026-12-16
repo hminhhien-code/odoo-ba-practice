@@ -1,0 +1,32 @@
+header .navbar.o_cc .o_streamline_brand.navbar-brand {
+    font-weight: 700;
+
+    &, &:hover, &:focus {
+        color: $o-streamline-blue-dark;
+    }
+}
+
+.o_streamline_btn_primary {
+    border: 1px solid $o-streamline-blue;
+    background-color: $o-streamline-blue;
+    color: #FFFFFF;
+
+    &:hover, &:focus, &:active {
+        border-color: $o-streamline-blue-dark;
+        background-color: $o-streamline-blue-dark;
+        color: #FFFFFF;
+    }
+}
+
+header {
+    .top_menu .nav-link {
+        &:hover, &:focus, &.active {
+            color: $o-streamline-blue;
+        }
+    }
+
+    .my_cart_quantity, .my_wish_quantity {
+        // Bootstrap's .bg-primary is !important.
+        background-color: $o-streamline-blue !important;
+    }
+}

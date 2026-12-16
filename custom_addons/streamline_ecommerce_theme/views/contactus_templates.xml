@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contactus" inherit_id="website.contactus" name="Streamline Store Contact Us">
+        <!-- email_to is set on the form input instead: the form signature is computed from
+             that input, and a different value filled in by the browser would be refused. -->
+        <xpath expr="//t[@t-set='contactus_form_values']" position="attributes">
+            <attribute name="t-value">{
+                'name': request.params.get('name', ''),
+                'phone': request.params.get('phone', ''),
+                'email_from': request.params.get('email_from', ''),
+                'subject': request.params.get('subject', ''),
+            }</attribute>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="pt64 pb64" data-name="Liên hệ">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-7 pt16 pb16">
+                                <h1 class="h2-fs">Liên hệ với Streamline Store</h1>
+                                <p class="lead">Bạn cần tư vấn chọn sách, hỏi về đơn hàng hay góp ý cho cửa hàng? Hãy để lại lời nhắn cho chúng tôi.</p>
+                                <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+                                    <div class="container px-0">
+                                        <form id="contactus_form" action="/website/form/" method="post" enctype="multipart/form-data" class="o_mark_required" data-mark="*" data-model_name="mail.mail" data-success-mode="redirect" data-success-page="/contactus-thank-you" data-pre-fill="true">
+                                            <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom s_website_form_required" data-type="char" data-name="Field">
+                                                    <label class="s_website_form_label" style="width: 200px" for="contact1">
+                                                        <span class="s_website_form_label_content">Họ và tên</span>
+                                                        <span class="s_website_form_mark"> *</span>
+                                                    </label>
+                                                    <input id="contact1" type="text" class="form-control s_website_form_input" name="name" required="" data-fill-with="name"/>
+                                                </div>
+                                                <div class="mb-3 col-lg-6 s_website_form_field s_website_form_custom" data-type="char" data-name="Field">
+                                                    <label class="s_website_form_label" style="width: 200px" for="contact2">
+                                                        <span class="s_website_form_label_content">Số điện thoại</span>
+                                                    </label>
+                                                    <input id="contact2" type="tel" class="form-control s_website_form_input" name="phone" data-fill-with="phone"/>
+                                                </div>
+                                                <div class="mb-3 col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="email" data-name="Field">
+                                                    <label class="s_website_form_label" style="width: 200px" for="contact3">
+                                                        <span class="s_website_form_label_content">Email</span>
+                                                        <span class="s_website_form_mark"> *</span>
+                                                    </label>
+                                                    <input id="contact3" type="email" class="form-control s_website_form_input" name="email_from" required="" data-fill-with="email"/>
+                                                </div>
+                                                <div class="mb-3 col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field">
+                                                    <label class="s_website_form_label" style="width: 200px" for="contact5">
+                                                        <span class="s_website_form_label_content">Chủ đề</span>
+                                                        <span class="s_website_form_mark"> *</span>
+                                                    </label>
+                                                    <input id="contact5" type="text" placeholder="Ví dụ: Tư vấn chọn sách, hỏi về đơn hàng" class="form-control s_website_form_input" name="subject" required=""/>
+                                                </div>
+                                                <div class="mb-3 col-12 s_website_form_field s_website_form_custom s_website_form_required" data-type="text" data-name="Field">
+                                                    <label class="s_website_form_label" style="width: 200px" for="contact6">
+                                                        <span class="s_website_form_label_content">Nội dung</span>
+                                                        <span class="s_website_form_mark"> *</span>
+                                                    </label>
+                                                    <textarea id="contact6" placeholder="Nếu hỏi về đơn hàng, bạn nhớ ghi kèm mã đơn" class="form-control s_website_form_input" name="description" required="" rows="6"></textarea>
+                                                </div>
+                                                <div class="mb-3 col-12 s_website_form_field s_website_form_dnone">
+                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="contact7">
+                                                            <span class="s_website_form_label_content">Email To</span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <input id="contact7" type="hidden" class="form-control s_website_form_input" name="email_to" value="hello@streamline.vn"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-0 py-2 col-12 s_website_form_submit s_website_form_no_submit_label" data-name="Submit Button">
+                                                    <div style="width: 200px;" class="s_website_form_label"/>
+                                                    <a href="#" role="button" class="btn btn-primary btn-lg s_website_form_send">Gửi lời nhắn</a>
+                                                    <span id="s_website_form_result"></span>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="col-lg-4 offset-lg-1 pt16 pb16">
+                                <div class="o_streamline_contact_card rounded-4 p-4 text-white" style="background-image: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);">
+                                    <h2 class="h4-fs text-white">Thông tin liên hệ</h2>
+                                    <p class="mt-3 mb-1"><i class="oi oi-filled oi-fw me-2" data-icon="phone" role="img" aria-hidden="true"/>Hotline</p>
+                                    <p class="h5-fs"><a href="tel:19006868"><span class="o_force_ltr">1900 6868</span></a></p>
+                                    <p class="mt-4 mb-1"><i class="oi oi-filled oi-fw me-2" data-icon="mail" role="img" aria-hidden="true"/>Email</p>
+                                    <p class="h5-fs"><a href="mailto:hello@streamline.vn">hello@streamline.vn</a></p>
+                                    <p class="mt-4 mb-1"><i class="oi oi-filled oi-fw me-2" data-icon="location_on" role="img" aria-hidden="true"/>Địa chỉ</p>
+                                    <p class="h5-fs mb-0 text-white">Quận Bình Thạnh, TP.HCM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt64 pb64 bg-100" data-name="Câu hỏi thường gặp">
+                    <div class="container">
+                        <h2 class="h3-fs mb-3">Câu hỏi thường gặp</h2>
+                        <div class="row">
+                            <div class="col-lg-4 pt16 pb16">
+                                <h3 class="h5-fs">Bao lâu tôi nhận được hàng?</h3>
+                                <p class="mb-0">Đơn hàng trong nội thành TP.HCM và Hà Nội được giao hỏa tốc trong 2 giờ. Ở khu vực khác, bạn gọi hotline để được báo thời gian giao cụ thể.</p>
+                            </div>
+                            <div class="col-lg-4 pt16 pb16">
+                                <h3 class="h5-fs">Tôi muốn đổi trả thì làm thế nào?</h3>
+                                <p class="mb-0">Bạn được đổi trả miễn phí trong 30 ngày. Hãy gửi lời nhắn kèm mã đơn hàng và lý do để chúng tôi hỗ trợ.</p>
+                            </div>
+                            <div class="col-lg-4 pt16 pb16">
+                                <h3 class="h5-fs">Tôi chưa biết nên chọn sản phẩm nào?</h3>
+                                <p class="mb-0">Cho chúng tôi biết mục tiêu học tập và ngân sách của bạn, hoặc <a href="/shop">xem các sản phẩm tại cửa hàng</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="s_map pt208 pb208" data-map-type="m" data-map-zoom="13" data-snippet="s_map" data-map-address="Quận Bình Thạnh, TP.HCM, Việt Nam" data-name="Map">
+                    <div class="map_container o_not_editable">
+                        <div class="css_non_editable_mode_hidden">
+                            <div class="missing_option_warning alert alert-info rounded-0 fade show d-none d-print-none">
+                                An address must be specified for a map to be embedded
+                            </div>
+                        </div>
+                        <iframe class="s_map_embedded o_not_editable" src="https://maps.google.com/maps?q=Qu%E1%BA%ADn%20B%C3%ACnh%20Th%E1%BA%A1nh%2C%20TP.HCM%2C%20Vi%E1%BB%87t%20Nam&amp;t=m&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" loading="lazy" title="Bản đồ khu vực Quận Bình Thạnh, TP.HCM"></iframe>
+                        <div class="s_map_color_filter"></div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>

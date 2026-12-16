@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="public_category_books" model="product.public.category">
+        <field name="name">Sách Kỹ năng &amp; Ngoại ngữ</field>
+        <field name="sequence">1</field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_books.jpg"/>
+        <field name="cover_image" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_books.jpg"/>
+    </record>
+    <record id="public_category_notebooks" model="product.public.category">
+        <field name="name">Sổ tay thông minh</field>
+        <field name="sequence">2</field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_notebook.jpg"/>
+        <field name="cover_image" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_notebook.jpg"/>
+    </record>
+    <record id="public_category_desk" model="product.public.category">
+        <field name="name">Phụ kiện bàn học</field>
+        <field name="sequence">3</field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_desk.jpg"/>
+        <field name="cover_image" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_desk.jpg"/>
+    </record>
+    <record id="public_category_learning_tools" model="product.public.category">
+        <field name="name">Flashcard &amp; Học cụ</field>
+        <field name="sequence">4</field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_learning_tools.jpg"/>
+        <field name="cover_image" type="bytes" file="streamline_ecommerce_theme/static/src/img/category_learning_tools.jpg"/>
+    </record>
+</odoo>

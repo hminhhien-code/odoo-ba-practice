@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Prices are in the company currency, which must be VND. -->
+    <record id="product_template_study_skills_books" model="product.template">
+        <field name="name">Bộ sách Kỹ năng học tập</field>
+        <field name="list_price">229000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_books')])]"/>
+        <field name="description_ecommerce" type="html"><p>Bộ sách hướng dẫn cách đọc, ghi chép và ôn tập hiệu quả cho học sinh, sinh viên.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/study_skills_books.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_vocabulary_book" model="product.template">
+        <field name="name">Sách Từ vựng tiếng Anh theo chủ đề</field>
+        <field name="list_price">149000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_books')])]"/>
+        <field name="description_ecommerce" type="html"><p>Từ vựng sắp xếp theo chủ đề quen thuộc, kèm ví dụ dễ áp dụng hằng ngày.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/vocabulary_book.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_bilingual_books" model="product.template">
+        <field name="name">Tuyển tập truyện song ngữ Anh - Việt</field>
+        <field name="list_price">189000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_books')])]"/>
+        <field name="description_ecommerce" type="html"><p>Luyện đọc tiếng Anh tự nhiên qua những câu chuyện ngắn có bản dịch đi kèm.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/bilingual_books.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_monthly_planner" model="product.template">
+        <field name="name">Sổ kế hoạch tháng</field>
+        <field name="list_price">159000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_notebooks')])]"/>
+        <field name="description_ecommerce" type="html"><p>Trang lịch tháng và phần mục tiêu giúp bạn theo dõi việc học và công việc.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/monthly_planner.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_spiral_notebook" model="product.template">
+        <field name="name">Sổ lò xo tối giản</field>
+        <field name="list_price">89000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_notebooks')])]"/>
+        <field name="description_ecommerce" type="html"><p>Gáy lò xo mở phẳng, giấy kẻ dòng, phù hợp ghi chép trên lớp.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/spiral_notebook.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_blank_notebook" model="product.template">
+        <field name="name">Sổ trang trơn kèm bút</field>
+        <field name="list_price">129000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_notebooks')])]"/>
+        <field name="description_ecommerce" type="html"><p>Trang trơn thoải mái vẽ sơ đồ tư duy và phác thảo ý tưởng.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/blank_notebook.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_desk_lamp" model="product.template">
+        <field name="name">Đèn bàn học tối giản</field>
+        <field name="list_price">450000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_desk')])]"/>
+        <field name="description_ecommerce" type="html"><p>Chao đèn xoay linh hoạt, tập trung ánh sáng vào góc học tập.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/desk_lamp.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_mechanical_keyboard" model="product.template">
+        <field name="name">Bàn phím cơ nhỏ gọn</field>
+        <field name="list_price">890000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_desk')])]"/>
+        <field name="description_ecommerce" type="html"><p>Thiết kế gọn, tiết kiệm diện tích bàn và cho cảm giác gõ rõ ràng.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/mechanical_keyboard.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_wireless_mouse" model="product.template">
+        <field name="name">Chuột không dây</field>
+        <field name="list_price">290000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_desk')])]"/>
+        <field name="description_ecommerce" type="html"><p>Dáng ôm tay, không dây vướng víu trên bàn học.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/wireless_mouse.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_color_pencils" model="product.template">
+        <field name="name">Bộ bút chì màu</field>
+        <field name="list_price">119000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_learning_tools')])]"/>
+        <field name="description_ecommerce" type="html"><p>Nhiều màu sắc để tô, vẽ và làm nổi bật ý chính khi ghi chú.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/color_pencils.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_sticky_notes" model="product.template">
+        <field name="name">Giấy ghi nhớ màu vàng</field>
+        <field name="list_price">45000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_learning_tools')])]"/>
+        <field name="description_ecommerce" type="html"><p>Dán lên sách, bảng hoặc góc học tập để nhắc lại kiến thức cần nhớ.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/sticky_notes.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="product_template_letter_dice" model="product.template">
+        <field name="name">Xúc xắc chữ cái học từ vựng</field>
+        <field name="list_price">135000</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('public_category_learning_tools')])]"/>
+        <field name="description_ecommerce" type="html"><p>Trò chơi ghép chữ giúp ôn từ vựng tiếng Anh cùng bạn bè và gia đình.</p></field>
+        <field name="image_1920" type="bytes" file="streamline_ecommerce_theme/static/src/img/products/letter_dice.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+</odoo>

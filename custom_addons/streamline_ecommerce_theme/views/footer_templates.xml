@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="footer_custom" inherit_id="website.footer_custom" name="Streamline Store Footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo border text-break" t-ignore="true" t-if="not no_footer" style="--box-border-left-width: 0px; --box-border-right-width: 0px;">
+                <section class="s_text_block pt40 pb16" data-snippet="s_text_block" data-name="Container">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-5 pt24 pb24">
+                                <h5>Streamline Store</h5>
+                                <p>Sách, văn phòng phẩm thông minh và phụ kiện học tập cho thế hệ mới.</p>
+                            </div>
+                            <div class="col-lg-2 offset-lg-1 pt24 pb24">
+                                <h5>Liên kết</h5>
+                                <ul class="list-unstyled">
+                                    <li><a href="/">Trang chủ</a></li>
+                                    <li><a href="/shop">Cửa hàng</a></li>
+                                    <li><a href="/#ve-chung-toi">Về chúng tôi</a></li>
+                                    <li><a href="/contactus">Liên hệ</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-4 pt24 pb24">
+                                <h5>Thông tin liên hệ</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="oi oi-filled oi-fw me-2" data-icon="mail" role="img" aria-hidden="true"/>Email: <a href="mailto:hello@streamline.vn">hello@streamline.vn</a></li>
+                                    <li><i class="oi oi-filled oi-fw me-2" data-icon="phone" role="img" aria-hidden="true"/>Hotline: <a href="tel:19006868"><span class="o_force_ltr">1900 6868</span></a></li>
+                                    <li><i class="oi oi-filled oi-fw me-2" data-icon="location_on" role="img" aria-hidden="true"/>Địa chỉ: Quận Bình Thạnh, TP.HCM</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="footer_copyright_company_name" inherit_id="website.footer_copyright_company_name" name="Streamline Store Copyright">
+        <xpath expr="//footer//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name small" t-ignore="true">Copyright &amp;copy; Streamline Store</span>
+        </xpath>
+    </template>
+</odoo>

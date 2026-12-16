@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Each website has its own copy of the menu, without XML id. Matching the
+         default English name keeps a menu that was renamed by hand. -->
+    <function model="website.menu" name="write">
+        <value model="website.menu" eval="obj().search([('name', '=', 'Home'), ('url', '=', '/')]).ids"/>
+        <value eval="{'name': 'Trang chủ'}"/>
+    </function>
+    <function model="website.menu" name="write">
+        <value model="website.menu" eval="obj().search([('name', '=', 'Shop'), ('url', '=', '/shop')]).ids"/>
+        <value eval="{'name': 'Cửa hàng'}"/>
+    </function>
+</odoo>

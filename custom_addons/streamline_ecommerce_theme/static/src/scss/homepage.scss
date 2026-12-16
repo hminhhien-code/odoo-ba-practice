@@ -1,0 +1,57 @@
+.o_streamline_cta {
+    border: 0;
+    background-color: $o-streamline-accent;
+    color: $o-streamline-blue-dark;
+    font-weight: 600;
+
+    &:hover, &:focus, &:active {
+        background-color: lighten($o-streamline-accent, 12%);
+        color: $o-streamline-blue-dark;
+    }
+}
+
+.o_streamline_btn {
+    border: 1px solid $o-streamline-blue;
+    background-color: transparent;
+    color: $o-streamline-blue;
+
+    &:hover, &:focus, &:active {
+        background-color: $o-streamline-blue;
+        color: #FFFFFF;
+    }
+}
+
+.o_streamline_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background-color: rgba($o-streamline-blue, .1);
+    color: $o-streamline-blue;
+    font-size: 2rem;
+}
+
+.o_streamline_eyebrow {
+    color: $o-streamline-blue;
+    font-weight: 600;
+}
+
+.o_streamline_category {
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1rem 2rem rgba($o-streamline-blue-dark, .15);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}

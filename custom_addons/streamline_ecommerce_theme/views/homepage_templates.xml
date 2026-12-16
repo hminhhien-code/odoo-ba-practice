@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage" inherit_id="website.homepage" name="Streamline Store Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure">
+                <section class="pt96 pb96 text-white" data-name="Hero Banner" style="background-image: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-7 pt16 pb16">
+                                <h1 class="display-4-fs fw-bold text-white">Streamline Store – Giải pháp học cụ &amp; Sách thông minh cho thế hệ mới</h1>
+                                <p class="lead mt-3 mb-4 text-white">Sách hay, văn phòng phẩm thông minh và phụ kiện học tập được chọn lọc kỹ, giúp bạn học sâu hơn và làm việc gọn gàng hơn mỗi ngày.</p>
+                                <a href="/shop" class="btn btn-lg o_streamline_cta">Khám phá Cửa hàng</a>
+                            </div>
+                            <div class="col-lg-5 pt16 pb16">
+                                <img class="img-fluid rounded-4 shadow-lg" src="/streamline_ecommerce_theme/static/src/img/hero_open_book.jpg" width="1200" height="800" alt="Cuốn sách đang mở bên tách cà phê và cặp kính"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt48 pb48" data-name="Cam kết">
+                    <div class="container">
+                        <h2 class="visually-hidden">Cam kết của Streamline Store</h2>
+                        <div class="row">
+                        <div class="col-lg-4 pt16 pb16 text-center">
+                            <span class="o_streamline_icon mb-3"><i class="oi" data-icon="local_shipping" role="img" aria-hidden="true"/></span>
+                            <h3 class="h5-fs">Giao hàng hỏa tốc 2H</h3>
+                            <p class="mb-0">Nội thành TP.HCM &amp; Hà Nội</p>
+                        </div>
+                        <div class="col-lg-4 pt16 pb16 text-center">
+                            <span class="o_streamline_icon mb-3"><i class="oi" data-icon="verified" role="img" aria-hidden="true"/></span>
+                            <h3 class="h5-fs">Sản phẩm chọn lọc</h3>
+                            <p class="mb-0">Thiết kế tối giản, tối ưu hiệu suất học tập &amp; làm việc</p>
+                        </div>
+                        <div class="col-lg-4 pt16 pb16 text-center">
+                            <span class="o_streamline_icon mb-3"><i class="oi" data-icon="autorenew" role="img" aria-hidden="true"/></span>
+                            <h3 class="h5-fs">Đổi trả miễn phí 30 ngày</h3>
+                            <p class="mb-0">Cam kết hài lòng 100%</p>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pt64 pb64 bg-100" data-name="Danh mục nổi bật">
+                    <div class="container">
+                        <h2 class="text-center mb-2">Danh mục nổi bật</h2>
+                        <p class="text-center mb-4">Mọi thứ bạn cần cho một góc học tập hiệu quả</p>
+                        <div class="row">
+                        <div class="col-md-6 col-lg-3 pt16 pb16">
+                            <div class="o_streamline_category card h-100 border-0 shadow-sm">
+                                <div class="ratio ratio-4x3">
+                                    <img class="card-img-top object-fit-cover" src="/streamline_ecommerce_theme/static/src/img/category_books.jpg" alt="Chồng sách kỹ năng và kinh doanh" loading="lazy"/>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="card-title h5-fs">Sách Kỹ năng &amp; Ngoại ngữ</h3>
+                                    <p class="card-text flex-grow-1">Đầu sách chọn lọc để phát triển bản thân và chinh phục ngôn ngữ mới.</p>
+                                    <a t-att-href="(env.ref('streamline_ecommerce_theme.public_category_books', raise_if_not_found=False) or env['product.public.category']).website_url or '/shop'" class="btn o_streamline_btn align-self-start" aria-label="Xem sản phẩm: Sách Kỹ năng &amp; Ngoại ngữ">Xem sản phẩm</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 pt16 pb16">
+                            <div class="o_streamline_category card h-100 border-0 shadow-sm">
+                                <div class="ratio ratio-4x3">
+                                    <img class="card-img-top object-fit-cover" src="/streamline_ecommerce_theme/static/src/img/category_notebook.jpg" alt="Sổ tay gáy lò xo cùng bút và thước" loading="lazy"/>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="card-title h5-fs">Sổ tay thông minh</h3>
+                                    <p class="card-text flex-grow-1">Ghi chú, lập kế hoạch và sắp xếp ý tưởng theo cách của bạn.</p>
+                                    <a t-att-href="(env.ref('streamline_ecommerce_theme.public_category_notebooks', raise_if_not_found=False) or env['product.public.category']).website_url or '/shop'" class="btn o_streamline_btn align-self-start" aria-label="Xem sản phẩm: Sổ tay thông minh">Xem sản phẩm</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 pt16 pb16">
+                            <div class="o_streamline_category card h-100 border-0 shadow-sm">
+                                <div class="ratio ratio-4x3">
+                                    <img class="card-img-top object-fit-cover" src="/streamline_ecommerce_theme/static/src/img/category_desk.jpg" alt="Bàn làm việc tối giản với màn hình và bàn phím" loading="lazy"/>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="card-title h5-fs">Phụ kiện bàn học</h3>
+                                    <p class="card-text flex-grow-1">Góc học tập gọn gàng, đủ công cụ để tập trung lâu hơn.</p>
+                                    <a t-att-href="(env.ref('streamline_ecommerce_theme.public_category_desk', raise_if_not_found=False) or env['product.public.category']).website_url or '/shop'" class="btn o_streamline_btn align-self-start" aria-label="Xem sản phẩm: Phụ kiện bàn học">Xem sản phẩm</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 pt16 pb16">
+                            <div class="o_streamline_category card h-100 border-0 shadow-sm">
+                                <div class="ratio ratio-4x3">
+                                    <img class="card-img-top object-fit-cover" src="/streamline_ecommerce_theme/static/src/img/category_learning_tools.jpg" alt="Hàng bút chì nhiều màu" loading="lazy"/>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="card-title h5-fs">Flashcard &amp; Học cụ</h3>
+                                    <p class="card-text flex-grow-1">Công cụ trực quan giúp ôn tập nhanh và ghi nhớ lâu.</p>
+                                    <a t-att-href="(env.ref('streamline_ecommerce_theme.public_category_learning_tools', raise_if_not_found=False) or env['product.public.category']).website_url or '/shop'" class="btn o_streamline_btn align-self-start" aria-label="Xem sản phẩm: Flashcard &amp; Học cụ">Xem sản phẩm</a>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="ve-chung-toi" class="pt80 pb80" data-name="Câu chuyện Startup" data-anchor="true">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 pt16 pb16">
+                                <img class="img-fluid rounded-4 shadow" src="/streamline_ecommerce_theme/static/src/img/story_laptop_desk.jpg" width="1200" height="800" alt="Bàn gỗ với laptop, sổ ghi chú và tách cà phê" loading="lazy"/>
+                            </div>
+                            <div class="col-lg-5 offset-lg-1 pt16 pb16">
+                                <p class="o_streamline_eyebrow mb-2">Về chúng tôi</p>
+                                <h2>Từ một cửa hàng nhỏ đến khát vọng học tập lớn</h2>
+                                <p>Streamline Store khởi đầu là một cửa hàng thương mại điện tử nhỏ với một niềm tin đơn giản: công cụ phù hợp giúp việc học trở nên nhẹ nhàng hơn.</p>
+                                <p>Chúng tôi chọn từng cuốn sách, cuốn sổ và món học cụ với mong muốn giúp người Việt học tập hiệu quả hơn.</p>
+                                <p class="mb-0">Cửa hàng hôm nay là bước đầu tiên. Phía trước là một hệ sinh thái giáo dục, nơi sản phẩm, nội dung và cộng đồng cùng đồng hành với người học.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+</odoo>

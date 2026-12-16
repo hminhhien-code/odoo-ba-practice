@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The logo view goes first: both views replace the same element, so they cannot be active together. -->
+    <record id="website.option_header_brand_logo" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="website.option_header_brand_name" model="ir.ui.view">
+        <field name="active" eval="True"/>
+    </record>
+
+    <template id="option_header_brand_name" inherit_id="website.option_header_brand_name" name="Streamline Store Brand Name">
+        <xpath expr="//a[@href='/']" position="replace">
+            <a href="/" t-attf-class="navbar-brand o_streamline_brand #{_link_class}">Streamline Store</a>
+        </xpath>
+    </template>
+
+    <template id="header_text_element" inherit_id="website.header_text_element" name="Streamline Store Header Contact">
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'phone_mail'&quot;]/div" position="replace">
+            <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
+                <a href="tel:19006868" class="nav-link o_nav-link_secondary">
+                    <small><i class="oi oi-1x oi-fw oi-filled me-1" data-icon="phone" role="img" aria-hidden="true"/> <span class="o_force_ltr">1900 6868</span></small>
+                </a>
+                <a href="mailto:hello@streamline.vn" class="nav-link o_nav-link_secondary">
+                    <small><i class="oi oi-1x oi-fw oi-filled me-1" data-icon="mail" role="img" aria-hidden="true"/> hello@streamline.vn</small>
+                </a>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail'&quot;]/div" position="replace">
+            <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
+                <a href="mailto:hello@streamline.vn" class="nav-link o_nav-link_secondary">
+                    <small><i class="oi oi-1x oi-fw oi-filled me-1" data-icon="mail" role="img" aria-hidden="true"/> hello@streamline.vn</small>
+                </a>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail_stretched'&quot;]/div" position="replace">
+            <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
+                <a href="tel:19006868" class="nav-link o_nav-link_secondary p-2 o_navlink_background_hover d-flex align-items-center h-100 text-reset">
+                    <i class="oi oi-1x oi-fw oi-filled me-1" data-icon="phone" role="img" aria-hidden="true"/>
+                    <span class="o_force_ltr"><small>1900 6868</small></span>
+                </a>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-else]/div" position="replace">
+            <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
+                <a href="tel:19006868" class="nav-link o_nav-link_secondary p-2">
+                    <i class="oi oi-1x oi-fw oi-filled me-1" data-icon="phone" role="img" aria-hidden="true"/>
+                    <span class="o_force_ltr"><small>1900 6868</small></span>
+                </a>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="header_call_to_action" inherit_id="website.header_call_to_action" name="Streamline Store Header Call to Action">
+        <xpath expr="//a[@href='/contactus']" position="replace">
+            <a href="/contactus" class="oe_unremovable btn o_streamline_btn_primary btn_cta">Liên hệ</a>
+        </xpath>
+    </template>
+
+    <template id="user_sign_in" inherit_id="portal.user_sign_in" name="Streamline Store Sign In">
+        <xpath expr="//a" position="replace">
+            <a t-attf-href="/web/login" t-attf-class="#{_link_class}">Đăng nhập<span t-if="request.session.get('profile_session')" class="oi oi-filled text-danger" data-icon="circle"/></a>
+        </xpath>
+    </template>
+</odoo>

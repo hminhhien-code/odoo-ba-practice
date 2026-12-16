@@ -1,0 +1,5 @@
+$o-color-palettes: map-merge($o-color-palettes, (
+    'base-1': map-merge(map-get($o-color-palettes, 'base-1'), (
+        'o-color-1': #2563EB,
+    )),
+));
