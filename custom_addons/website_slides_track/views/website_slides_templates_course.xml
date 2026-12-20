@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="course_track_selector" name="Course Track Selector">
+    <div class="o_wslides_track_selector d-flex flex-wrap align-items-center justify-content-between gap-3 border rounded bg-white p-3 mb-3">
+        <div>
+            <span class="text-muted" t-out="channel.track_label"/>
+            <span class="h3 fw-bold ms-1 mb-0 align-middle" t-out="channel_track.name"/>
+            <div t-if="channel_track.description" class="small text-muted" t-out="channel_track.description"/>
+        </div>
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>Change</span> <t t-out="(channel.track_label or '').lower()"/>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+                <form t-foreach="channel_tracks" t-as="track" method="post"
+                      t-attf-action="/slides/#{channel.id}/track/#{track.id}">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" t-attf-class="dropdown-item #{'active' if track == channel_track else ''}">
+                        <span class="fw-bold" t-out="track.name"/>
+                        <small t-if="track.description" class="ms-2" t-out="track.description"/>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="course_main" inherit_id="website_slides.course_main" name="Course Main: Track Selector">
+    <xpath expr="//div[@id='home']/t[@t-call='website_slides.course_slides_list']" position="before">
+        <t t-if="channel_track" t-call="website_slides_track.course_track_selector"/>
+    </xpath>
+</template>
+</odoo>

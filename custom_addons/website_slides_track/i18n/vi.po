@@ -1,0 +1,183 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * website_slides_track
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 16:14+0000\n"
+"PO-Revision-Date: 2026-12-20 16:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: website_slides_track
+#: model:ir.module.module,description:base.module_website_slides_track
+msgid ""
+"\n"
+"A course can hold several tracks (a driving licence class, an English level...).\n"
+"Each content or section is tagged with the tracks it belongs to, or with none when\n"
+"it is common to all of them. Learners pick a track on the course page, start on the\n"
+"course's default track, and their progress counts only the contents of their track.\n"
+msgstr ""
+
+#. module: website_slides_track
+#: model_terms:ir.ui.view,arch_db:website_slides_track.course_track_selector
+msgid "<span>Change</span>"
+msgstr "<span>Đổi</span>"
+
+#. module: website_slides_track
+#: model:ir.model,name:website_slides_track.model_slide_channel_partner
+msgid "Channel / Partners (Members)"
+msgstr "Khóa học / Đối tác (Thành viên)"
+
+#. module: website_slides_track
+#: model:ir.model,name:website_slides_track.model_slide_channel
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__channel_id
+msgid "Course"
+msgstr "Khóa học"
+
+#. module: website_slides_track
+#: model:ir.model,name:website_slides_track.model_slide_channel_track
+msgid "Course Track"
+msgstr "Lộ trình khóa học"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel__default_track_id
+msgid "Default Track"
+msgstr "Lộ trình mặc định"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel__display_name
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_partner__display_name
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__display_name
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_slide__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel__id
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_partner__id
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__id
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_slide__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: website_slides_track
+#: model:ir.module.module,summary:base.module_website_slides_track
+msgid ""
+"One course, several tracks: learners pick a track and see only its contents"
+msgstr ""
+"Một khóa, nhiều lộ trình: học viên chọn lộ trình và chỉ thấy nội dung của lộ"
+" trình đó"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_track__sequence
+msgid "Sequence"
+msgstr "Trình tự"
+
+#. module: website_slides_track
+#: model:ir.model,name:website_slides_track.model_slide_slide
+msgid "Slide"
+msgstr "Nội dung"
+
+#. module: website_slides_track
+#. odoo-python
+#: code:addons/website_slides_track/models/slide_channel.py:0
+msgid "The default track of \"%s\" must be one of its own tracks."
+msgstr "Lộ trình mặc định của \"%s\" phải là một lộ trình của chính khóa học đó."
+
+#. module: website_slides_track
+#. odoo-python
+#: code:addons/website_slides_track/models/slide_slide.py:0
+msgid "The tracks of \"%s\" must belong to its own course."
+msgstr "Các lộ trình của \"%s\" phải thuộc chính khóa học của nó."
+
+#. module: website_slides_track
+#. odoo-python
+#: code:addons/website_slides_track/models/slide_channel.py:0
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel_partner__track_id
+msgid "Track"
+msgstr "Lộ trình"
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel__track_label
+msgid "Track Label"
+msgstr "Tên gọi lộ trình"
+
+#. module: website_slides_track
+#: model:ir.model.fields,help:website_slides_track.field_slide_channel_partner__track_id
+msgid ""
+"Track picked by the attendee. Empty means the default track of the course."
+msgstr ""
+"Lộ trình học viên đã chọn. Để trống là lộ trình mặc định của khóa học."
+
+#. module: website_slides_track
+#: model:ir.model.fields,help:website_slides_track.field_slide_channel__default_track_id
+msgid "Track shown to learners who have not picked one yet."
+msgstr "Lộ trình hiển thị cho học viên chưa chọn lộ trình nào."
+
+#. module: website_slides_track
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_channel__track_ids
+#: model:ir.model.fields,field_description:website_slides_track.field_slide_slide__track_ids
+#: model_terms:ir.ui.view,arch_db:website_slides_track.slide_channel_view_form
+msgid "Tracks"
+msgstr "Lộ trình"
+
+#. module: website_slides_track
+#: model_terms:ir.ui.view,arch_db:website_slides_track.slide_slide_view_form
+msgid "Tracks (empty: all tracks)"
+msgstr "Lộ trình (để trống: mọi lộ trình)"
+
+#. module: website_slides_track
+#: model:ir.model.fields,help:website_slides_track.field_slide_slide__track_ids
+msgid ""
+"Tracks this content belongs to. Leave empty when it is common to every track"
+" of the course."
+msgstr ""
+"Các lộ trình có nội dung này. Để trống khi nội dung dùng chung cho mọi lộ "
+"trình của khóa học."
+
+#. module: website_slides_track
+#: model:ir.model.fields,help:website_slides_track.field_slide_channel__track_label
+msgid "What a track is called on the course page, e.g. \"Class\" or \"Level\"."
+msgstr "Tên gọi lộ trình trên trang khóa học, ví dụ \"Hạng\" hoặc \"Trình độ\"."
+
+#. module: website_slides_track
+#: model:ir.module.module,shortdesc:base.module_website_slides_track
+msgid "eLearning Tracks"
+msgstr "eLearning: lộ trình học"
