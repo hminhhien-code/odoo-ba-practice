@@ -4,10 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Workspace layout
 
-- `Source code/`: a git clone of Odoo Community (`github.com/odoo/odoo`), branch `20.0`. `odoo/release.py` has `version_info = (20, 0, 0, FINAL, ...)`, so this is a **released (stable) version**.
-- `ReverseEngineering/`: currently empty. It is meant for analysis output derived from the source (this workspace is a BA practice project), not for code.
+- `OdooCE20/`: a git clone of Odoo Community (`github.com/odoo/odoo`), branch `20.0`. `odoo/release.py` has `version_info = (20, 0, 0, FINAL, ...)`, so this is a **released (stable) version**.
+- The BA practice project (AI Course Authoring: a driving-theory course on Odoo eLearning) is laid out by Spec-Driven Development steps, like the instructor's sample in `Spec-Driven-Development/` (reference only, its own git repo, gitignored):
+  - `00-input/`: elicitation results (source IDs S1–S10 are listed in its README). Treat as read-only. `00-input/sources/` holds third-party sources that are not in git (`sathachlaixe/`, Streamline book/audio/website, PDFs).
+  - `01-requirements/`: `01-brd/` (BRD), `02-product-backlog/` (URD, use case diagrams, user stories), `03-supplementary/` (SRS, BPMN, review sheet). Old versions go into each step's `archive/`; the current version stays at the top.
+  - `02-design-system/`, `03-ui-prototype/` (wireframes), `04-system-design/`: see each README.
+  - `05-source-code/`: `custom_addons/` (our Odoo modules) and `scripts/` (course-building scripts, run with `odoo-bin shell` from `OdooCE20/`).
+  - `06-verification/`: readiness reviews and, later, test cases and traceability.
+  - `docs/TAI-LIEU-BAN-GIAO.md`: handover of the Streamline Store system.
+- Document files keep their original names, because the BRD, URD and SRS cite each other and the inputs by file name.
 
-Run all Odoo commands from inside `Source code/`.
+Run all Odoo commands from inside `OdooCE20/`. Our modules need `../05-source-code/custom_addons` on `--addons-path`.
 
 ## Running Odoo and tests
 
@@ -50,7 +57,7 @@ How the parts fit together:
 
 ## Odoo's own agent skills
 
-`Source code/skills/` ships Odoo's official guideline skills: `odoo-guidelines` (Python/ORM/XML/security/tests rules), `odoo-web-guidelines` (JS/Owl/SCSS), `odoo-review`, `odoo-security`, `odoo-stable-policy` and `odoo-git`. They are not installed as Claude Code skills. Before writing or reviewing addon code, read the relevant `SKILL.md` and the matching section of its `guidelines/*.md`. Install them all together, because they reference each other.
+`OdooCE20/skills/` ships Odoo's official guideline skills: `odoo-guidelines` (Python/ORM/XML/security/tests rules), `odoo-web-guidelines` (JS/Owl/SCSS), `odoo-review`, `odoo-security`, `odoo-stable-policy` and `odoo-git`. They are not installed as Claude Code skills. Before writing or reviewing addon code, read the relevant `SKILL.md` and the matching section of its `guidelines/*.md`. Install them all together, because they reference each other.
 
 Key points from them:
 - **Stable policy applies** (20.0 is FINAL): bug fixes only, no method-signature or data-model changes, and fixes must work on databases that are not updated. See `skills/odoo-stable-policy/SKILL.md`.

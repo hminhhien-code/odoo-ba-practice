@@ -16,7 +16,7 @@ $L = "$env:LOCALAPPDATA\odoo-local"
 & "C:\Program Files\PostgreSQL\19\bin\pg_ctl.exe" start -D "$L\pgdata" -l "$L\pg.log"
 
 # 2. Bật Odoo (giữ cửa sổ này mở; nhấn Ctrl+C để tắt)
-cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\Source code"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
 .\.venv\Scripts\python.exe odoo-bin server -c "$L\odoo.conf"
 ```
 
@@ -37,9 +37,12 @@ Nếu website không lên, xem:
 
 | Thư mục | Nội dung |
 |---|---|
-| `custom_addons/streamline_ecommerce_theme/` | Module của cửa hàng: giao diện, danh mục, sản phẩm. Muốn sửa mã thì sửa ở đây |
-| `Source code/` | Mã nguồn gốc của Odoo. **Không sửa** |
-| `ReverseEngineering/` | Tài liệu phân tích hệ thống và use case |
+| `05-source-code/custom_addons/streamline_ecommerce_theme/` | Module của cửa hàng: giao diện, danh mục, sản phẩm. Muốn sửa mã thì sửa ở đây |
+| `OdooCE20/` | Mã nguồn gốc của Odoo. **Không sửa** |
+| `00-input/` đến `06-verification/` | Tài liệu phân tích theo các bước của Spec-Driven Development: đầu vào, BRD, URD, user story, SRS, wireframe, báo cáo đánh giá. Xem `README.md` ở gốc |
+| `00-input/sources/` | Nguồn bên ngoài, không đưa vào git: `sathachlaixe/`, sách và bài nghe Streamline, PDF bộ câu hỏi |
+| `05-source-code/scripts/` | Script dựng khóa học |
+| `docs/` | Tài liệu này |
 
 **Thư mục vận hành** `C:\Users\Surface\AppData\Local\odoo-local\`
 
@@ -140,7 +143,7 @@ Sửa xong, tắt Odoo rồi cập nhật module và bật lại:
 
 ```powershell
 $L = "$env:LOCALAPPDATA\odoo-local"
-cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\Source code"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
 .\.venv\Scripts\python.exe odoo-bin server -c "$L\odoo.conf" -u streamline_ecommerce_theme --stop-after-init
 ```
 
@@ -213,7 +216,7 @@ Trừ bản mới nhất, các bản còn lại chỉ có cơ sở dữ liệu, 
 
 Cơ sở dữ liệu `streamline_elearning` được tạo ngày 17/12/2026 từ `streamline_vn`. Cửa hàng thật chưa cài eLearning.
 
-Từ ngày 20/12/2026, website chỉ còn một khóa **Ôn thi lý thuyết lái xe**. Khóa này có 7 hạng (A1, A, B1, B, C1, C, D1/D2/D) và mặc định là hạng B. Học viên thấy hạng đang học và nút **Đổi hạng**. Danh sách bài, bài trước/bài sau và phần trăm tiến độ chỉ tính các bài của hạng đang chọn. Phần này do module `custom_addons/website_slides_track/` làm (một khóa, nhiều lộ trình). Khóa tiếng Anh sau này dùng lại được module đó.
+Từ ngày 20/12/2026, website chỉ còn một khóa **Ôn thi lý thuyết lái xe**. Khóa này có 7 hạng (A1, A, B1, B, C1, C, D1/D2/D) và mặc định là hạng B. Học viên thấy hạng đang học và nút **Đổi hạng**. Danh sách bài, bài trước/bài sau và phần trăm tiến độ chỉ tính các bài của hạng đang chọn. Phần này do module `05-source-code/custom_addons/website_slides_track/` làm (một khóa, nhiều lộ trình). Khóa tiếng Anh sau này dùng lại được module đó.
 
 7 khóa riêng trước đây (hạng B tạo ngày 17/12/2026, các hạng khác ngày 20/12/2026) đã được gỡ khỏi website nhưng chưa xóa. Tiến độ cũ của học viên ở các khóa đó không chuyển sang khóa mới. Kết quả thi vẫn còn trong Khảo sát.
 
@@ -221,14 +224,14 @@ Bật cơ sở dữ liệu như mục 1, rồi chạy bản thử ở cổng 807
 
 ```powershell
 $L = "$env:LOCALAPPDATA\odoo-local"
-cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\Source code"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
 .\.venv\Scripts\python.exe odoo-bin server -c "$L\odoo.conf" -d streamline_elearning --http-port 8070
 ```
 
 - Trang khóa học: http://localhost:8070/slides. Tài khoản học viên thử: `hocvien` / `hocvien123`.
-- Câu hỏi lấy từ `sathachlaixe/`. Hai script `dung_khoa_lai_xe.py` (dựng từng hạng) và `gom_khoa_lai_xe.py` (gom vào một khóa) và cách chạy: `scripts/README.md`.
+- Câu hỏi lấy từ `00-input/sources/sathachlaixe/`. Hai script `dung_khoa_lai_xe.py` (dựng từng hạng) và `gom_khoa_lai_xe.py` (gom vào một khóa) và cách chạy: `05-source-code/scripts/README.md`.
 - Quản trị: các hạng nằm ở thẻ **Lộ trình** của khóa. Mỗi bài có ô **Lộ trình**; để trống là bài chung cho mọi hạng.
-- Giải thích đáp án và ôn câu sai nằm trong module `custom_addons/survey_answer_review/`. Muốn sửa lời giải thích: vào Khảo sát, mở bài thi, mở câu hỏi, chọn thẻ **Giải thích**. Bài luyện tập và bài thi thử có bản câu hỏi riêng, nên phải sửa ở cả hai bài.
+- Giải thích đáp án và ôn câu sai nằm trong module `05-source-code/custom_addons/survey_answer_review/`. Muốn sửa lời giải thích: vào Khảo sát, mở bài thi, mở câu hỏi, chọn thẻ **Giải thích**. Bài luyện tập và bài thi thử có bản câu hỏi riêng, nên phải sửa ở cả hai bài.
 - Bản sao lưu trước khi thêm hai phần này: `streamline_elearning_truoc_on_cau_sai.dump`. Bản sao lưu trước khi thêm các hạng khác: `streamline_elearning_truoc_cac_hang_2026-12-20_2145.dump`. Bản sao lưu trước khi gom các hạng: `streamline_elearning_truoc_gom_hang_2026-12-20_2313.dump`.
 - Cấu trúc đề theo công văn 2262/CSGT-P5, áp dụng đến hết 28/2/2027.
 - Repo `sathachlaixe` không có giấy phép. Cần làm rõ quyền sử dụng ảnh trước khi đưa khóa học lên mạng.
@@ -238,7 +241,7 @@ cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\Source code"
 - Khóa **Streamline English Departures (bản thử nội bộ)** (id 232) chỉ hiện với người được mời. Hiện chỉ có tài khoản `hocvien`.
 - Ngày 22/12/2026 đã có unit 1–50, chia thành 5 khối 10 unit; mỗi khối có phần ôn tập và kiểm tra riêng. Unit 51–80 sẽ làm tiếp sau. Bản sao lưu trước khi thêm unit 11 trở đi: `streamline_elearning_truoc_unit11-80_2026-12-22.dump`.
 - Không đưa lên website thật: sách và bài nghe thuộc bản quyền Oxford University Press.
-- Script dựng khóa và cách chạy: `scripts/README.md`, mục cuối. Nội dung nằm trong `1st_Steamline english Departures/noi-dung-uAA-BB.json`, mỗi file một khối 10 unit.
+- Script dựng khóa và cách chạy: `05-source-code/scripts/README.md`, mục cuối. Nội dung nằm trong `00-input/sources/1st_Steamline english Departures/noi-dung-uAA-BB.json`, mỗi file một khối 10 unit.
 - Câu hỏi do AI soạn nháp, chưa được giáo viên duyệt.
-- Học viên làm lại được trắc nghiệm đã xong bằng nút **Làm lại trắc nghiệm**. Nút này do module `custom_addons/website_slides_quiz_retake/` thêm vào. Làm lại không được cộng thêm điểm, và có kiểm thử tự động: `--test-tags /website_slides_quiz_retake`.
+- Học viên làm lại được trắc nghiệm đã xong bằng nút **Làm lại trắc nghiệm**. Nút này do module `05-source-code/custom_addons/website_slides_quiz_retake/` thêm vào. Làm lại không được cộng thêm điểm, và có kiểm thử tự động: `--test-tags /website_slides_quiz_retake`.
 - Bản sao lưu trước khi dựng: `streamline_elearning_truoc_streamline_2026-12-22_0032.dump`.

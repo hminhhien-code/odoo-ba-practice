@@ -6,7 +6,7 @@
 # và dùng lại đúng các bài thi trong Surveys, chỉ gắn thêm hạng cho từng bài. Các khóa
 # cũ được gỡ khỏi website (không xóa), để còn đối chiếu và giữ kết quả làm bài cũ.
 #
-# Chạy từ thư mục "Source code" (xem scripts/README.md). Chạy lại khi khóa gộp đã có
+# Chạy từ thư mục "OdooCE20" (xem 05-source-code/scripts/README.md). Chạy lại khi khóa gộp đã có
 # thì dừng, không dựng thêm.
 
 DB_CHO_PHEP = 'streamline_elearning'

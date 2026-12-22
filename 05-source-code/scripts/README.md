@@ -1,6 +1,6 @@
 # Dựng các khóa ôn thi lý thuyết lái xe
 
-`dung_khoa_lai_xe.py` nhập câu hỏi và ảnh từ `sathachlaixe/` vào Odoo và tạo một khóa cho mỗi hạng:
+`dung_khoa_lai_xe.py` nhập câu hỏi và ảnh từ `00-input/sources/sathachlaixe/` vào Odoo và tạo một khóa cho mỗi hạng:
 
 | Khóa | Bộ câu | Đề thi | Câu điểm liệt |
 |---|---|---|---|
@@ -12,11 +12,11 @@
 | Ôn thi lý thuyết lái xe hạng C | 600 câu | 40 câu, đúng 36, 24 phút | 60 câu |
 | Ôn thi lý thuyết lái xe hạng D1, D2, D | 600 câu | 45 câu, đúng 41, 26 phút | 60 câu |
 
-Mỗi khóa có bài cấu trúc đề, bài luyện tập, bài ôn câu sai và bài thi thử. Khóa dùng eLearning và Surveys có sẵn, cộng module `survey_answer_review` trong `custom_addons/` cho phần giải thích đáp án và ôn câu sai.
+Mỗi khóa có bài cấu trúc đề, bài luyện tập, bài ôn câu sai và bài thi thử. Khóa dùng eLearning và Surveys có sẵn, cộng module `survey_answer_review` trong `05-source-code/custom_addons/` cho phần giải thích đáp án và ôn câu sai.
 
 Nguồn số liệu:
 - **Câu điểm liệt:** theo phụ lục Công văn 2262/CSGT-P5, ghi sẵn trong script. Không lấy theo app, vì danh sách của app cho hạng A1, A, B1 bị sai.
-- **Bộ 250 câu (A1, A) và 300 câu (B1):** đọc từ `sathachlaixe/js/pools.js`.
+- **Bộ 250 câu (A1, A) và 300 câu (B1):** đọc từ `00-input/sources/sathachlaixe/js/pools.js`.
 - **Số câu theo chương:** khớp với báo chí dẫn Công văn 2262. Riêng hạng A1, A, B1, câu thứ tư của đề là "kỹ thuật lái xe hoặc cấu tạo sửa chữa", nên hai chương này được gộp làm một phần.
 
 ## Cách chạy
@@ -25,8 +25,8 @@ Cơ sở dữ liệu phải đang chạy và đã cài ba module `website_slides
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\Source code"
-cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\scripts\dung_khoa_lai_xe.py"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\dung_khoa_lai_xe.py"
 ```
 
 Muốn dựng một vài hạng, đặt thêm `$env:HANG_CAN_DUNG = "A1,B1"` trước khi chạy. Mã hạng là khóa trong bảng `HANG` của script (khóa D1, D2, D có mã `D`).
@@ -44,14 +44,14 @@ Sửa file không làm thay đổi khóa đã dựng. Muốn áp dụng cho khó
 `gom_khoa_lai_xe.py` dựng khóa **Ôn thi lý thuyết lái xe** gồm 7 hạng (A1, A, B1, B, C1, C, D1/D2/D), mặc định hạng B. Học viên vào khóa thấy hạng đang học và nút "Đổi hạng". Danh sách bài, bài trước/bài sau và phần trăm tiến độ chỉ tính các bài của hạng đang chọn.
 
 Cách làm:
-- Cần module `website_slides_track` trong `custom_addons/` (một khóa, nhiều lộ trình). Module không gắn với lái xe: khóa tiếng Anh sau này dùng lại được, chỉ cần đặt "Tên gọi lộ trình" là "Trình độ".
+- Cần module `website_slides_track` trong `05-source-code/custom_addons/` (một khóa, nhiều lộ trình). Module không gắn với lái xe: khóa tiếng Anh sau này dùng lại được, chỉ cần đặt "Tên gọi lộ trình" là "Trình độ".
 - Script chép các bài của 7 khóa cũ sang khóa mới, gắn hạng cho từng bài và dùng lại đúng các bài thi trong Surveys, không tạo câu hỏi mới.
 - 7 khóa cũ được gỡ khỏi website, không bị xóa. Tiến độ học viên đã có ở khóa cũ không chuyển sang khóa mới; kết quả các lần thi vẫn nằm trong Surveys.
 
 Chạy sau `dung_khoa_lai_xe.py`, cùng cách như trên:
 
 ```powershell
-cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\scripts\gom_khoa_lai_xe.py"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\gom_khoa_lai_xe.py"
 ```
 
 Script dừng lại nếu khóa gộp đã có. Muốn dựng lại, đổi tên hoặc lưu trữ khóa gộp cũ trước.
@@ -64,13 +64,13 @@ Trong phần quản trị, các hạng nằm ở thẻ **Lộ trình** của kh�
 - Khóa chỉ hiện với người được mời. Script tự mời tài khoản `hocvien`.
 - File nghe và ảnh không để public. Đường dẫn của chúng có mã truy cập, nên chỉ ai xem được bài học mới thấy.
 
-Nguồn, trong `1st_Steamline english Departures/` (không đưa vào git):
+Nguồn, trong `00-input/sources/1st_Steamline english Departures/` (không đưa vào git):
 - `noi-dung-uAA-BB.json`, mỗi file là một khối 10 unit (hiện có 01-10 đến 41-50): lời bài, ghi chú ngữ pháp, câu trắc nghiệm (6–7 câu mỗi unit) và lời giải thích. Từ unit 11, lời bài chép theo ảnh trang sách.
   - Lời bài chép theo sách, có đối chiếu file `.lrc` của website `STREAMLINE-ENGLISH`. File `.lrc` có vài chỗ sai, ví dụ unit 4.
   - Câu hỏi do AI soạn nháp, **chưa được giáo viên duyệt**.
 - `NN.mp3`: bài nghe. Không có cho unit 3, 20, 40, 53, 60, 68, 70, 76, 78, 80.
 - `trang-scan/pageNN.jpg`: ảnh trang sách 6–96 (unit n từ 6 trở đi nằm ở trang n+10), xuất từ PDF ở 110 dpi bằng PyMuPDF.
-- Ảnh màu vẽ lại lấy từ `STREAMLINE-ENGLISH/img/1_NN*.webp` khi website có.
+- Ảnh màu vẽ lại lấy từ `00-input/sources/STREAMLINE-ENGLISH/img/1_NN*.webp` khi website có.
 
 Khóa gồm:
 
@@ -81,7 +81,7 @@ Khóa gồm:
 
 Khóa loại "training" mở bài ở chế độ toàn màn hình. Ở chế độ này, Odoo không hiện trắc nghiệm ngay dưới bài học mà để thành một mục **Quiz** riêng ngay sau bài, nên học viên dễ bỏ sót. Vì vậy cuối mỗi bài có nút "Làm trắc nghiệm unit N", mở thẳng `?fullscreen=1&quiz=1`.
 
-Làm xong trắc nghiệm, Odoo khóa bài lại; chỉ người soạn khóa mới có nút Reset. Module `custom_addons/website_slides_quiz_retake` thêm nút **Làm lại trắc nghiệm** cho học viên, ở cả trang bài học lẫn chế độ toàn màn hình. Nút này đưa bài về "chưa học", giống nút "Mark To Do" của Odoo. Odoo trừ lại số điểm (karma) bài đó đã cho nhưng vẫn giữ số lần làm, nên mỗi lần làm lại được ít điểm hơn và không cày điểm được. Bài cũng thôi tính là đã học, nên tiến độ khóa giảm cho đến khi làm đúng lại.
+Làm xong trắc nghiệm, Odoo khóa bài lại; chỉ người soạn khóa mới có nút Reset. Module `05-source-code/custom_addons/website_slides_quiz_retake` thêm nút **Làm lại trắc nghiệm** cho học viên, ở cả trang bài học lẫn chế độ toàn màn hình. Nút này đưa bài về "chưa học", giống nút "Mark To Do" của Odoo. Odoo trừ lại số điểm (karma) bài đó đã cho nhưng vẫn giữ số lần làm, nên mỗi lần làm lại được ít điểm hơn và không cày điểm được. Bài cũng thôi tính là đã học, nên tiến độ khóa giảm cho đến khi làm đúng lại.
 
 Ngày 22/12/2026 đã thử đổi khóa sang loại "documentation" (trắc nghiệm hiện ngay dưới bài), rồi trả lại "training" theo yêu cầu. Loại documentation có ba điểm bất lợi:
 - Trang khóa xếp bài theo ngày đăng, không theo thứ tự.
@@ -93,7 +93,7 @@ Mỗi câu trắc nghiệm có trong cả bài học lẫn hai bài Khảo sát.
 Chạy giống các script trên. Cần đã cài `website_slides`, `survey` và `survey_answer_review`:
 
 ```powershell
-cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\scripts\dung_khoa_streamline.py"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\dung_khoa_streamline.py"
 ```
 
 Chạy lại thì script chỉ thêm vào cuối khóa các khối chưa có (nhận biết theo tên phần `Unit AA–BB`). Khối đã có không bị đụng tới, nên tiến độ học viên được giữ. Muốn thêm unit 51–60 thì tạo `noi-dung-u51-60.json` cùng định dạng rồi chạy lại. Muốn sửa một khối đã dựng thì xóa phần đó (các bài của khối và phần ôn tập) cùng hai bài Khảo sát `Streamline Departures: luyện tập/kiểm tra unit AA–BB`, rồi chạy lại; khối được thêm lại ở cuối khóa nên cần sắp lại thứ tự.

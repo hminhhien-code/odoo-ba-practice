@@ -10,7 +10,7 @@
 # Chỉ dùng nội bộ: sách và bài nghe thuộc bản quyền Oxford University Press. Khóa chỉ
 # hiện với học viên được mời (tài khoản HOC_VIEN_THU).
 #
-# Chạy từ thư mục "Source code" (xem lệnh trong scripts/README.md). Script chỉ chạy
+# Chạy từ thư mục "OdooCE20" (xem lệnh trong 05-source-code/scripts/README.md). Script chỉ chạy
 # trên DB_CHO_PHEP. Chạy lại thì chỉ thêm các khối chưa có vào cuối khóa; khối đã có
 # (theo tên phần "Unit AA–BB") không bị đụng tới, nên tiến độ của học viên được giữ.
 import json
@@ -19,8 +19,8 @@ from html import escape
 from pathlib import Path
 
 DB_CHO_PHEP = 'streamline_elearning'
-NGUON = Path('../1st_Steamline english Departures')
-ANH_WEB = Path('../STREAMLINE-ENGLISH/img')
+NGUON = Path('../00-input/sources/1st_Steamline english Departures')
+ANH_WEB = Path('../00-input/sources/STREAMLINE-ENGLISH/img')
 TEN_KHOA = 'Streamline English Departures (bản thử nội bộ)'
 TEN_KHOA_CU = 'Streamline English Departures: unit 1–10 (bản thử)'
 MO_TA_KHOA = ('<p>Bản thử nội bộ giáo trình Streamline English Departures, gồm bài nghe, lời bài, ngữ pháp '
