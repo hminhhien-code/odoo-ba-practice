@@ -1,0 +1,18 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_slides_quiz_retake
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: website_slides_quiz_retake
+#. odoo-javascript
+#: code:addons/website_slides_quiz_retake/static/src/xml/slide_quiz.xml:0
+msgid "Retake quiz"
+msgstr "Làm lại trắc nghiệm"

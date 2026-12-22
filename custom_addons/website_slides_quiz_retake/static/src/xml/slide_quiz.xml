@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Course editors already get the Reset button: show Retake to attendees only. -->
+    <t t-inherit="slide.slide.quiz.validation" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_wslides_js_lesson_quiz_reset')]" position="after">
+            <button t-if="slide.completed &amp;&amp; channel.isMember &amp;&amp; !channel.canUpload"
+                class="btn btn-light border o_wslides_js_lesson_quiz_retake me-1">
+                <i class="oi me-1" data-icon="refresh"/>Retake quiz
+            </button>
+        </xpath>
+    </t>
+</templates>
