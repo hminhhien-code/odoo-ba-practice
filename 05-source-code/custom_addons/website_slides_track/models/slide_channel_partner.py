@@ -29,12 +29,14 @@ class SlideChannelPartner(models.Model):
         figures follow the track, so that switching track shows the progress there.
         """
         done_per_member = defaultdict(set)
-        for slide_partner in self.env['slide.slide.partner'].sudo().search_fetch([
+        # Group rather than fetch the records: `slide.slide._compute_user_membership_id` reads `vote`
+        # and `completed` without sudo, and relies on them being in cache whenever `slide_id` is.
+        for channel, partner, slides in self.env['slide.slide.partner'].sudo()._read_group([
             ('channel_id', 'in', self.channel_id.ids),
             ('partner_id', 'in', self.partner_id.ids),
             ('completed', '=', True),
-        ], ['channel_id', 'partner_id', 'slide_id']):
-            done_per_member[slide_partner.channel_id.id, slide_partner.partner_id.id].add(slide_partner.slide_id.id)
+        ], ['channel_id', 'partner_id'], ['slide_id:recordset']):
+            done_per_member[channel.id, partner.id].update(slides.ids)
 
         track_slides_cache = {}
         completed_records = self.env['slide.channel.partner']

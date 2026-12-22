@@ -62,6 +62,7 @@ Giá 499.000 ₫, mức đạt 70% và thời gian làm bài 10 phút là **số
 |---|---|
 | Website không mở được | Chạy `bash demo/start.sh`. Nếu vẫn lỗi, xem `demo/.run/odoo.log` |
 | Báo "Chưa dựng xong bản demo" | Chạy `bash demo/setup.sh`, rồi `bash demo/start.sh` |
+| Codespace tạo trước ngày 23/12/2026, mở bài học bị báo lỗi 403 | Chạy `git pull`, rồi `bash demo/reset.sh`. Không cần tạo codespace mới, mật khẩu không đổi |
 | Học viên đã mua khóa học từ lần demo trước | Chạy `bash demo/reset.sh` |
 | Muốn dựng lại hoàn toàn | Chạy `bash demo/stop.sh`, `bash demo/setup.sh`, rồi `bash demo/start.sh`. Mật khẩu sẽ đổi |
 | Mạng tại nơi trình bày yếu | Quay sẵn video màn hình của mục 3 để dự phòng |
