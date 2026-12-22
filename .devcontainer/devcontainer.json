@@ -1,0 +1,12 @@
+{
+  "name": "Streamline Store demo (Odoo 20)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+  "onCreateCommand": "bash demo/setup.sh",
+  "postStartCommand": "bash demo/start.sh",
+  "forwardPorts": [8069],
+  "portsAttributes": {
+    "8069": { "label": "Odoo demo", "onAutoForward": "notify" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" }
+}
