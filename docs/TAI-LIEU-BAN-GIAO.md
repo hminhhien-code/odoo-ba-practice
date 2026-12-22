@@ -238,10 +238,22 @@ cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
 
 ### Bản thử Streamline English Departures (22/12/2026)
 
-- Khóa **Streamline English Departures (bản thử nội bộ)** (id 232) chỉ hiện với người được mời. Hiện chỉ có tài khoản `hocvien`.
+- Khóa **Streamline English Departures (bản thử nội bộ)** (id 232) lúc đầu chỉ hiện với người được mời (tài khoản `hocvien`). Từ 23/12/2026 khóa được bán thử, xem mục dưới.
 - Ngày 22/12/2026 đã có unit 1–50, chia thành 5 khối 10 unit; mỗi khối có phần ôn tập và kiểm tra riêng. Unit 51–80 sẽ làm tiếp sau. Bản sao lưu trước khi thêm unit 11 trở đi: `streamline_elearning_truoc_unit11-80_2026-12-22.dump`.
 - Không đưa lên website thật: sách và bài nghe thuộc bản quyền Oxford University Press.
 - Script dựng khóa và cách chạy: `05-source-code/scripts/README.md`, mục cuối. Nội dung nằm trong `00-input/sources/1st_Steamline english Departures/noi-dung-uAA-BB.json`, mỗi file một khối 10 unit.
 - Câu hỏi do AI soạn nháp, chưa được giáo viên duyệt.
 - Học viên làm lại được trắc nghiệm đã xong bằng nút **Làm lại trắc nghiệm**. Nút này do module `05-source-code/custom_addons/website_slides_quiz_retake/` thêm vào. Làm lại không được cộng thêm điểm, và có kiểm thử tự động: `--test-tags /website_slides_quiz_retake`.
 - Bản sao lưu trước khi dựng: `streamline_elearning_truoc_streamline_2026-12-22_0032.dump`.
+
+### Bán khóa Streamline thu phí (23/12/2026, CR-02 của BRD v0.8)
+
+- Khóa Streamline (id 232) đổi sang **bán 10.000 đồng**, ai cũng xem được trang khóa. Học viên mua, chọn **Chuyển khoản ngân hàng**; đơn nằm ở trạng thái "đã gửi báo giá" và học viên chưa vào học được. Kế toán vào **Bán hàng → Đơn hàng → Báo giá**, đối chiếu tiền về với mã đơn, bấm **Xác nhận** thì học viên được ghi danh. Sau đó bấm **Tạo hóa đơn**, **Xác nhận** hóa đơn, rồi **Ghi nhận thanh toán** vào sổ **Ngân hàng**. Doanh thu vào tài khoản 511.
+- Ứng dụng **Bán hàng** (`sale_management`) cài thêm ngày 23/12/2026 để kế toán có menu Bán hàng; trước đó chỉ có `sale` nên menu bị ẩn. Không có ứng dụng này thì vào **Trang web → Thương mại điện tử → Đơn hàng** và bỏ bộ lọc "Đơn đã xác nhận".
+- **Khách vãng lai** mua được khóa mà không cần tài khoản. Khi xác nhận đơn, Odoo ghi danh liên hệ đó nhưng khách chưa đăng nhập được. Kế toán xem khách hàng của đơn đã có tài khoản chưa; chưa có thì vào liên hệ → **Hành động → Cấp quyền truy cập cổng thông tin** rồi báo cho khách (email mời cần máy chủ mail). Lý do chọn xử lý tay: SRS OI-SRS-14.
+- Tài khoản thử: kế toán `ketoan` / `ketoan123`; học viên `hocvien2` / `hocvien123` (đã mua xong, đơn S00016, hóa đơn INV/2026/00001), `hocvien3` / `hocvien123` (đơn S00019 đang chờ chuyển khoản, để thử bấm xác nhận).
+- Số tài khoản ngân hàng `0000000000` là **số giả định**. Trên hệ thống thật, người quản trị nhập số thật, đối chiếu, rồi bấm **Trust Bank Account**; Odoo không cho xác nhận hóa đơn khi tài khoản công ty chưa được tin cậy.
+- Module `05-source-code/custom_addons/website_sale_slides_no_cod/` ẩn COD khi giỏ có khóa học, vì COD xác nhận đơn ngay mà chưa thu tiền (giỏ có sách + khóa sẽ cho vào học không cần trả tiền). Kiểm thử: `--test-tags /website_sale_slides_no_cod` (3 bài, đạt).
+- Script cấu hình: `05-source-code/scripts/ban_khoa_streamline.py`, cách chạy ở `05-source-code/scripts/README.md`.
+- **Vẫn không bán thật:** nội dung thuộc bản quyền Oxford University Press. Thuế GTGT và hóa đơn điện tử chưa chốt (BRD OI-17).
+- Bản sao lưu trước khi làm: `streamline_elearning_truoc_ban_khoa_tieng_anh_2026-12-23.dump`.
