@@ -2,6 +2,10 @@
 /Source code/
 # Third-party question bank app (github.com/vietgameplay/sathachlaixe)
 /sathachlaixe/
+# Streamline English Departures: book, audio and page scans are (c) Oxford University Press,
+# and the STREAMLINE-ENGLISH website source has no licence. Internal use only.
+/1st_Steamline english Departures/
+/STREAMLINE-ENGLISH/
 # Large source PDFs
 *.pdf
 
