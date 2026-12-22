@@ -97,3 +97,17 @@ cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odo
 ```
 
 Chạy lại thì script chỉ thêm vào cuối khóa các khối chưa có (nhận biết theo tên phần `Unit AA–BB`). Khối đã có không bị đụng tới, nên tiến độ học viên được giữ. Muốn thêm unit 51–60 thì tạo `noi-dung-u51-60.json` cùng định dạng rồi chạy lại. Muốn sửa một khối đã dựng thì xóa phần đó (các bài của khối và phần ôn tập) cùng hai bài Khảo sát `Streamline Departures: luyện tập/kiểm tra unit AA–BB`, rồi chạy lại; khối được thêm lại ở cuối khóa nên cần sắp lại thứ tự.
+
+# Bán khóa Streamline English Departures (CR-02)
+
+`ban_khoa_streamline.py` cho khóa Streamline bán giá 10.000 đồng, trả bằng chuyển khoản, kế toán xác nhận đơn thì học viên mới vào học. Script bật phương thức chuyển khoản với tài khoản ngân hàng giả định `0000000000`, tạo sản phẩm khóa học (chưa tính thuế), đổi khóa sang "ghi danh khi thanh toán" và cho mọi người xem, tạo tài khoản kế toán thử `ketoan` và học viên thử `hocvien2`.
+
+Cài trước hai module `website_sale_slides` (có sẵn của Odoo) và `website_sale_slides_no_cod` (trong `custom_addons/`), rồi chạy:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\ban_khoa_streamline.py"
+```
+
+Chạy lại được: sản phẩm, tài khoản ngân hàng và người dùng đã có thì được dùng lại. Không chạy trên hệ thống thật khi chưa giải quyết bản quyền và chưa thay số tài khoản thật (BRD v0.8, CR-02).
