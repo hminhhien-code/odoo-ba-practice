@@ -1,0 +1,56 @@
+@startuml UseCase_KhoaHoc_DoiNgu
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #0953A7
+  ArrowColor #0953A7
+}
+skinparam rectangle {
+  BorderColor #0953A7
+  FontColor #0953A7
+}
+title Sơ đồ ca sử dụng: Làm và vận hành khóa học (phía đội ngũ), v0.2
+
+actor "Người làm nội dung\n(chị Trang)" as NLND
+actor "Người kiểm duyệt\n(thầy Phúc)" as KD
+actor "Quản trị Odoo\n(anh Khôi)" as QT
+actor "Sponsor\n(anh Nam)" as SP
+actor "Kế toán" as KT
+actor "Công cụ AI" as AI <<hệ thống>>
+
+rectangle "Làm khóa học và vận hành trên Odoo" {
+  usecase "UC-10\nSoạn nội dung có AI hỗ trợ" as UC10
+  usecase "UC-11\nDuyệt câu theo lô" as UC11
+  usecase "UC-12\nĐưa lên bản thử, làm thử" as UC12
+  usecase "UC-14\nXem báo cáo tuần" as UC14
+  usecase "UC-16\nCập nhật khi quy định đổi" as UC16
+  usecase "UC-18\nXác nhận chuyển khoản,\nlàm hóa đơn" as UC18 #FFF4DC
+}
+
+NLND -- UC10
+NLND -- UC12
+NLND -- UC16
+KD -- UC11
+KD -- UC12
+KD -- UC16
+QT -- UC12
+QT -- UC16
+SP -- UC14
+KT -- UC18
+UC10 -- AI
+
+legend bottom left
+Ngoài hệ thống (không vẽ thành ca sử dụng):
+UC-13 Duyệt ra mắt (anh Nam)
+UC-15 Trả lời học viên (chị Hà)
+
+CR-02, chờ duyệt:
+UC-18 (nền vàng): xác nhận đơn thì học viên
+được mở khóa đã mua ở UC-17 (sơ đồ phía học viên).
+Kế toán là ai: chưa xác định (BRD OI-16).
+endlegend
+@enduml
