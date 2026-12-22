@@ -2,7 +2,7 @@
 # survey_answer_review (giải thích đáp án, ôn câu sai). Mỗi hạng một khóa, gồm một
 # bài thi thử có chấm đạt/trượt và một bài luyện tập.
 #
-# Chạy từ thư mục "Source code" (xem lệnh trong scripts/README.md). Script chỉ
+# Chạy từ thư mục "OdooCE20" (xem lệnh trong 05-source-code/scripts/README.md). Script chỉ
 # chạy trên cơ sở dữ liệu ghi ở DB_CHO_PHEP. Chạy lại trên khóa đã có thì chỉ bổ
 # sung phần còn thiếu, không đụng tới kết quả làm bài hay nội dung đã sửa tay.
 #
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 DB_CHO_PHEP = 'streamline_elearning'
-NGUON = Path('../sathachlaixe')
+NGUON = Path('../00-input/sources/sathachlaixe')
 TEN_ON_CAU_SAI = 'Ôn lại câu sai'
 
 # Danh sách câu điểm liệt theo phụ lục Công văn 2262/CSGT-P5 ngày 07/5/2025.

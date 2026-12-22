@@ -1,0 +1,59 @@
+@startuml UseCase_KhoaHoc_HocVien
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #0953A7
+  ArrowColor #0953A7
+}
+skinparam rectangle {
+  BorderColor #0953A7
+  FontColor #0953A7
+}
+title Sơ đồ ca sử dụng: Khóa ôn thi lý thuyết lái xe (phía học viên)
+
+actor "Khách" as Khach
+actor "Học viên" as HV
+actor "Dịch vụ email" as Email <<hệ thống>>
+
+rectangle "Khóa ôn thi lý thuyết lái xe trên Odoo (eLearning + Survey)" {
+  usecase UC01 as "UC-01\nXem khóa và các hạng\n--\nextension points:\nmở bài cần ghi danh"
+  usecase "UC-02\nTạo tài khoản, ghi danh" as UC02
+  usecase "UC-03\nChọn, đổi hạng" as UC03
+  usecase "UC-04\nXem cấu trúc đề của hạng" as UC04
+  usecase "UC-05\nLuyện tập" as UC05
+  usecase "UC-06\nThi thử" as UC06
+  usecase "UC-07\nXem kết quả\nvà lời giải thích" as UC07
+  usecase "UC-08\nÔn câu sai" as UC08
+  usecase "UC-09\nXem tiến độ" as UC09
+}
+
+Khach -- UC01
+Khach -- UC02
+Khach -- UC03
+Khach -- UC04
+HV -- UC01
+HV -- UC03
+HV -- UC04
+HV -- UC05
+HV -- UC06
+HV -- UC08
+HV -- UC09
+
+UC02 .> UC01 : <<extend>>
+note on link
+  condition: khách chưa đăng nhập
+  và bấm vào bài cần ghi danh
+end note
+UC06 .> UC07 : <<include>>
+UC02 -- Email
+
+legend bottom left
+UC-05, UC-06, UC-08, UC-09:
+học viên phải đăng nhập và đã ghi danh.
+Mọi ca đều theo hạng đang chọn (mặc định hạng B).
+endlegend
+@enduml

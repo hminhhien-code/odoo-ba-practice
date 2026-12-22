@@ -1,11 +1,13 @@
 # Odoo 20.0 source: an untouched clone of github.com/odoo/odoo (see README)
-/Source code/
+/OdooCE20/
+# Instructor's sample project (its own git repo), kept here only as a reference
+/Spec-Driven-Development/
 # Third-party question bank app (github.com/vietgameplay/sathachlaixe)
-/sathachlaixe/
+/00-input/sources/sathachlaixe/
 # Streamline English Departures: book, audio and page scans are (c) Oxford University Press,
 # and the STREAMLINE-ENGLISH website source has no licence. Internal use only.
-/1st_Steamline english Departures/
-/STREAMLINE-ENGLISH/
+/00-input/sources/1st_Steamline english Departures/
+/00-input/sources/STREAMLINE-ENGLISH/
 # Large source PDFs
 *.pdf
 
