@@ -57,3 +57,43 @@ cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odo
 Script dừng lại nếu khóa gộp đã có. Muốn dựng lại, đổi tên hoặc lưu trữ khóa gộp cũ trước.
 
 Trong phần quản trị, các hạng nằm ở thẻ **Lộ trình** của khóa; mỗi bài có ô **Lộ trình** (để trống là bài chung cho mọi hạng).
+
+# Bản thử Streamline English Departures
+
+`dung_khoa_streamline.py` dựng khóa **Streamline English Departures (bản thử nội bộ)**. Hiện đã có unit 1–50, chia thành các khối 10 unit. Khóa chỉ dùng nội bộ, vì sách và bài nghe thuộc bản quyền Oxford University Press:
+- Khóa chỉ hiện với người được mời. Script tự mời tài khoản `hocvien`.
+- File nghe và ảnh không để public. Đường dẫn của chúng có mã truy cập, nên chỉ ai xem được bài học mới thấy.
+
+Nguồn, trong `1st_Steamline english Departures/` (không đưa vào git):
+- `noi-dung-uAA-BB.json`, mỗi file là một khối 10 unit (hiện có 01-10 đến 41-50): lời bài, ghi chú ngữ pháp, câu trắc nghiệm (6–7 câu mỗi unit) và lời giải thích. Từ unit 11, lời bài chép theo ảnh trang sách.
+  - Lời bài chép theo sách, có đối chiếu file `.lrc` của website `STREAMLINE-ENGLISH`. File `.lrc` có vài chỗ sai, ví dụ unit 4.
+  - Câu hỏi do AI soạn nháp, **chưa được giáo viên duyệt**.
+- `NN.mp3`: bài nghe. Không có cho unit 3, 20, 40, 53, 60, 68, 70, 76, 78, 80.
+- `trang-scan/pageNN.jpg`: ảnh trang sách 6–96 (unit n từ 6 trở đi nằm ở trang n+10), xuất từ PDF ở 110 dpi bằng PyMuPDF.
+- Ảnh màu vẽ lại lấy từ `STREAMLINE-ENGLISH/img/1_NN*.webp` khi website có.
+
+Khóa gồm:
+
+| Phần | Nội dung |
+|---|---|
+| Unit AA–BB (mỗi khối) | Mỗi unit là một bài viết gồm bài nghe, tranh, lời bài, ngữ pháp và ảnh trang sách. Cuối bài có trắc nghiệm của eLearning (6–7 câu). Học viên phải trả lời đúng hết thì bài mới được tính là đã học. Câu sai hiện lời giải thích |
+| Ôn tập unit AA–BB (sau mỗi khối) | Luyện tập tổng hợp: 20 câu, 2 câu mỗi unit, hiện đáp án sau từng câu. Ôn lại câu sai: dùng module `survey_answer_review`. Kiểm tra: bài có chứng nhận, 20 câu, 20 phút, đạt từ 70% |
+
+Khóa loại "training" mở bài ở chế độ toàn màn hình. Ở chế độ này, Odoo không hiện trắc nghiệm ngay dưới bài học mà để thành một mục **Quiz** riêng ngay sau bài, nên học viên dễ bỏ sót. Vì vậy cuối mỗi bài có nút "Làm trắc nghiệm unit N", mở thẳng `?fullscreen=1&quiz=1`.
+
+Làm xong trắc nghiệm, Odoo khóa bài lại; chỉ người soạn khóa mới có nút Reset. Module `custom_addons/website_slides_quiz_retake` thêm nút **Làm lại trắc nghiệm** cho học viên, ở cả trang bài học lẫn chế độ toàn màn hình. Nút này đưa bài về "chưa học", giống nút "Mark To Do" của Odoo. Odoo trừ lại số điểm (karma) bài đó đã cho nhưng vẫn giữ số lần làm, nên mỗi lần làm lại được ít điểm hơn và không cày điểm được. Bài cũng thôi tính là đã học, nên tiến độ khóa giảm cho đến khi làm đúng lại.
+
+Ngày 22/12/2026 đã thử đổi khóa sang loại "documentation" (trắc nghiệm hiện ngay dưới bài), rồi trả lại "training" theo yêu cầu. Loại documentation có ba điểm bất lợi:
+- Trang khóa xếp bài theo ngày đăng, không theo thứ tự.
+- Mỗi phần chỉ hiện 3 bài.
+- Mở bài không tự tính là đã học.
+
+Mỗi câu trắc nghiệm có trong cả bài học lẫn hai bài Khảo sát. Mã câu `SED-Uxx-Qyy` nối các bản này với nhau. Đáp án đúng được rải đều vị trí trong từng unit, và giữ nguyên vị trí khi chạy lại.
+
+Chạy giống các script trên. Cần đã cài `website_slides`, `survey` và `survey_answer_review`:
+
+```powershell
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\scripts\dung_khoa_streamline.py"
+```
+
+Chạy lại thì script chỉ thêm vào cuối khóa các khối chưa có (nhận biết theo tên phần `Unit AA–BB`). Khối đã có không bị đụng tới, nên tiến độ học viên được giữ. Muốn thêm unit 51–60 thì tạo `noi-dung-u51-60.json` cùng định dạng rồi chạy lại. Muốn sửa một khối đã dựng thì xóa phần đó (các bài của khối và phần ôn tập) cùng hai bài Khảo sát `Streamline Departures: luyện tập/kiểm tra unit AA–BB`, rồi chạy lại; khối được thêm lại ở cuối khóa nên cần sắp lại thứ tự.

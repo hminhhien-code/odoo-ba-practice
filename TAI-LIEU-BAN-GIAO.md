@@ -232,3 +232,13 @@ cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\Source code"
 - Bản sao lưu trước khi thêm hai phần này: `streamline_elearning_truoc_on_cau_sai.dump`. Bản sao lưu trước khi thêm các hạng khác: `streamline_elearning_truoc_cac_hang_2026-12-20_2145.dump`. Bản sao lưu trước khi gom các hạng: `streamline_elearning_truoc_gom_hang_2026-12-20_2313.dump`.
 - Cấu trúc đề theo công văn 2262/CSGT-P5, áp dụng đến hết 28/2/2027.
 - Repo `sathachlaixe` không có giấy phép. Cần làm rõ quyền sử dụng ảnh trước khi đưa khóa học lên mạng.
+
+### Bản thử Streamline English Departures (22/12/2026)
+
+- Khóa **Streamline English Departures (bản thử nội bộ)** (id 232) chỉ hiện với người được mời. Hiện chỉ có tài khoản `hocvien`.
+- Ngày 22/12/2026 đã có unit 1–50, chia thành 5 khối 10 unit; mỗi khối có phần ôn tập và kiểm tra riêng. Unit 51–80 sẽ làm tiếp sau. Bản sao lưu trước khi thêm unit 11 trở đi: `streamline_elearning_truoc_unit11-80_2026-12-22.dump`.
+- Không đưa lên website thật: sách và bài nghe thuộc bản quyền Oxford University Press.
+- Script dựng khóa và cách chạy: `scripts/README.md`, mục cuối. Nội dung nằm trong `1st_Steamline english Departures/noi-dung-uAA-BB.json`, mỗi file một khối 10 unit.
+- Câu hỏi do AI soạn nháp, chưa được giáo viên duyệt.
+- Học viên làm lại được trắc nghiệm đã xong bằng nút **Làm lại trắc nghiệm**. Nút này do module `custom_addons/website_slides_quiz_retake/` thêm vào. Làm lại không được cộng thêm điểm, và có kiểm thử tự động: `--test-tags /website_slides_quiz_retake`.
+- Bản sao lưu trước khi dựng: `streamline_elearning_truoc_streamline_2026-12-22_0032.dump`.
