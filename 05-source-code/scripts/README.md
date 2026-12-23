@@ -160,7 +160,14 @@ Mailtrap (Email Testing) nhận mọi email Odoo gửi vào một hộp thư ả
    | Tên đăng nhập, Mật khẩu | Lấy ở bước 1. Tự nhập, không dán vào tài liệu hay chat |
 
 4. Bấm **Kiểm tra kết nối**, rồi **Lưu**.
+5. Cũng ở **Thiết lập → Thiết lập chung → Thảo luận**, điền **Tên miền bí danh** là `streamline.vn` (gõ tên rồi chọn **Tạo**), rồi **Lưu**. Nếu bỏ qua bước này, những email không có người gửi sẽ báo lỗi "You must either provide a sender address" và không gửi được, ví dụ thông báo thứ hạng, huy hiệu. Khi có tên miền, Odoo gửi các email này từ `notifications@streamline.vn`. Mailtrap nhận mọi địa chỉ gửi nên không cần tên miền thật. Cả `streamline_vn` lẫn bản thử đều chưa đặt mục này.
 
 Khi máy chủ đã chạy, cron "Mail: Email Queue Manager" gửi các email đang chờ. Lúc thử có 8 email: thông báo huy hiệu, hoàn thành khóa, phân công đơn hàng. Muốn gửi ngay thì mở cron đó trong **Thiết lập → Kỹ thuật → Tác vụ đã lên lịch** (cần bật chế độ nhà phát triển) và bấm **Chạy thủ công**.
 
-Để thử, vào `/web/signup` tạo tài khoản học viên mới, hoặc bấm "Quên mật khẩu" ở `/web/reset_password`. Email sẽ hiện trong hộp thư Mailtrap.
+Để thử, vào `/web/reset_password` và nhập `hocvien`, hoặc vào `/web/signup` tạo tài khoản học viên mới. Email sẽ hiện trong hộp thư Mailtrap. Đường link trong email phải bắt đầu bằng địa chỉ của codespace (`https://...-8070.app.github.dev`). Nếu link là `http://localhost:8069`, đăng nhập `admin` một lần rồi thử lại: Odoo tự cập nhật `web.base.url` khi quản trị viên đăng nhập.
+
+Đã thử toàn bộ quy trình ở máy, trên bản sao khôi phục từ cùng file dump với codespace, với một máy chủ SMTP thử thay cho Mailtrap:
+- sau script, dòng thông báo mất ở `/`, `/slides`, `/shop`, `/web/login`;
+- "Kiểm tra kết nối" thành công;
+- email "Đặt lại mật khẩu" tới đúng `store2@yopmail.com`, người gửi `hello@streamline.vn`;
+- cron gửi hết hàng đợi, chỉ trừ một email thiếu người gửi, và email đó gửi được sau khi đặt tên miền bí danh.
