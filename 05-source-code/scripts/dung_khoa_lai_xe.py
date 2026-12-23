@@ -28,6 +28,36 @@ LIET_60 = (
     *range(252, 256), 260,
 )
 
+# Bộ 250 câu của hạng A1, A và bộ 300 câu của hạng B1, chép từ các mảng A_ALL và B1_ALL
+# trong sathachlaixe/js/pools.js (bản commit da65a76), để script không phải đọc mã JS
+# của app. Hạng B trở lên dùng cả 600 câu.
+BO_CAU_A = (
+    *range(1, 14), *range(19, 23), 24, *range(26, 42), *range(43, 50), *range(51, 55), 56, 57,
+    59, *range(63, 78), 80, 81, 87, 88, *range(90, 95), *range(96, 101), 102, 103, 107, 109,
+    110, 111, 119, *range(123, 127), 137, 138, 140, 141, 142, 145, 146, 151, 155, 163, 167,
+    178, 182, 185, 187, 189, *range(191, 196), 200, 206, 215, 219, 232, 233, 240, 241, 242,
+    254, 255, *range(257, 262), *range(303, 308), 313, 314, 315, 317, 318, *range(322, 327),
+    329, 330, 335, *range(345, 352), 354, 360, 362, 364, *range(366, 378), 380, 381, 382, 386,
+    387, 389, 390, 391, 393, 394, 395, 397, 398, 400, 401, 411, 412, 413, 415, 419, 422,
+    427, *range(430, 436), *range(437, 443), 445, 450, 451, 452, 454, 455, *range(457, 462),
+    474, 475, 476, 478, 486, 487, 490, 492, 495, 499, 500, 503, 504, 505, 507, 508, 509,
+    517, 520, 525, 527, 528, 529, 538, 539, 540, 543, 548, 553, 556, 559, 560, 562, 565,
+    567, 568, 583, 592, 600,
+)
+BO_CAU_B1 = (
+    *range(1, 14), *range(19, 23), 24, *range(26, 42), *range(43, 50), *range(51, 58), 59,
+    *range(63, 79), 80, 81, 82, *range(87, 95), *range(96, 101), 102, 103, *range(107, 112),
+    119, *range(123, 127), *range(137, 143), 145, 146, 151, 155, 157, 162, 163, 165, 166, 167,
+    178, 182, 185, 187, 189, *range(191, 196), 200, 206, 215, 219, 232, 233, 240, 241, 242,
+    254, 255, *range(257, 262), 266, 285, *range(303, 308), 313, 314, 315, 317, 318,
+    *range(322, 327), 329, 330, *range(332, 336), *range(344, 352), 354, 355, 360, 361, 362,
+    364, *range(366, 378), *range(380, 399), 400, 401, 402, *range(405, 414), 415, 416,
+    *range(418, 428), *range(430, 444), 445, 446, 450, 451, 452, *range(454, 462),
+    *range(474, 484), 485, 486, 487, 490, 492, 495, 499, 500, 503, 504, 505, 507, 508, 509,
+    517, 520, 525, 527, 528, 529, 538, 539, 540, 543, 548, 553, 556, 559, 560, 562, 565,
+    567, 568, 583, 592, 600,
+)
+
 # Các phần của một đề: (tên phần, các chương trong questions.json hoặc 'liet', số câu).
 # Chương: 1 quy định chung, 2 văn hóa, 3 kỹ thuật lái xe, 4 cấu tạo sửa chữa,
 # 5 báo hiệu, 6 sa hình. Câu điểm liệt chỉ nằm ở phần 'liet'.
@@ -60,14 +90,14 @@ def cau_truc_o_to(quy_dinh, ky_thuat, bao_hieu, sa_hinh):
     ]
 
 
-# Cấu trúc đề áp dụng đến hết 28/2/2027. bo_cau: None là cả 600 câu, còn lại là tên
-# mảng trong sathachlaixe/js/pools.js (bộ 250 câu của A1, A và bộ 300 câu của B1).
+# Cấu trúc đề áp dụng đến hết 28/2/2027. bo_cau: None là cả 600 câu, còn lại là số
+# thứ tự các câu của bộ riêng (BO_CAU_A, BO_CAU_B1).
 HANG = {
-    'A1': {'ten': 'hạng A1', 'bo_cau': 'A_ALL', 'liet': LIET_A,
+    'A1': {'ten': 'hạng A1', 'bo_cau': BO_CAU_A, 'liet': LIET_A,
            'so_cau_dat': 21, 'phut': 19, 'cau_truc': CAU_TRUC_XE_MAY},
-    'A': {'ten': 'hạng A', 'bo_cau': 'A_ALL', 'liet': LIET_A,
+    'A': {'ten': 'hạng A', 'bo_cau': BO_CAU_A, 'liet': LIET_A,
           'so_cau_dat': 23, 'phut': 19, 'cau_truc': CAU_TRUC_XE_MAY},
-    'B1': {'ten': 'hạng B1', 'bo_cau': 'B1_ALL', 'liet': LIET_B1,
+    'B1': {'ten': 'hạng B1', 'bo_cau': BO_CAU_B1, 'liet': LIET_B1,
            'so_cau_dat': 23, 'phut': 19, 'cau_truc': CAU_TRUC_XE_MAY},
     'B': {'ten': 'hạng B', 'bo_cau': None, 'liet': LIET_60,
           'so_cau_dat': 27, 'phut': 20, 'cau_truc': cau_truc_o_to(8, 1, 9, 9)},
@@ -84,15 +114,15 @@ HANG = {
 class Hang:
     """Cấu hình một hạng, kèm điểm câu điểm liệt và mức đạt tính từ cấu trúc đề."""
 
-    def __init__(self, ma, cau_hinh, tat_ca_cau, bo_cau_app):
+    def __init__(self, ma, cau_hinh, tat_ca_cau):
         self.ma = ma
         self.ten = cau_hinh['ten']
         self.so_cau_dat = cau_hinh['so_cau_dat']
         self.phut = cau_hinh['phut']
         self.cau_truc = cau_hinh['cau_truc']
         self.liet = set(cau_hinh['liet'])
-        ten_bo = cau_hinh['bo_cau']
-        so_bo = set(bo_cau_app[ten_bo]) if ten_bo else {cau['id'] for cau in tat_ca_cau}
+        bo_cau = cau_hinh['bo_cau']
+        so_bo = set(bo_cau) if bo_cau else {cau['id'] for cau in tat_ca_cau}
         self.cau_hoi = [cau for cau in tat_ca_cau if cau['id'] in so_bo]
         assert self.liet <= so_bo, f'{ma}: bộ câu thiếu câu điểm liệt {sorted(self.liet - so_bo)}'
 
@@ -114,15 +144,6 @@ class Hang:
         if ma_phan == 'liet':
             return [cau for cau in self.cau_hoi if cau['id'] in self.liet]
         return [cau for cau in self.cau_hoi if cau['id'] not in self.liet and cau['type'] in ma_phan]
-
-
-def doc_bo_cau_app():
-    """Đọc các mảng số câu (A_ALL, B1_ALL...) trong sathachlaixe/js/pools.js."""
-    ma_nguon = (NGUON / 'js' / 'pools.js').read_text(encoding='utf-8')
-    return {
-        ten: [int(so) for so in noi_dung.split(',') if so.strip()]
-        for ten, noi_dung in re.findall(r'const (\w+)\s*=\s*\[([\d,\s]*)\]', ma_nguon)
-    }
 
 
 def lay_anh(env, ten, kho_anh):
@@ -352,10 +373,9 @@ def chay(env):
 
     env = env(context=dict(env.context, lang='vi_VN', tracking_disable=True))
     tat_ca_cau = json.loads((NGUON / 'data' / 'questions.json').read_text(encoding='utf-8'))
-    bo_cau_app = doc_bo_cau_app()
     kho_anh = {}
     for ma in can_dung:
-        hang = Hang(ma, HANG[ma], tat_ca_cau, bo_cau_app)
+        hang = Hang(ma, HANG[ma], tat_ca_cau)
         khoa = env['slide.channel'].with_context(active_test=False).search(
             [('name', '=', hang.ten_khoa)], limit=1)
         if khoa:
