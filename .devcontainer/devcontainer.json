@@ -1,0 +1,26 @@
+{
+    // Odoo 20.0 + PostgreSQL 19 for GitHub Codespaces. How to use: .devcontainer/README.md
+    "name": "Odoo 20.0 - Streamline Store",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "remoteUser": "vscode",
+    "hostRequirements": {
+        "cpus": 2,
+        "memory": "8gb"
+    },
+    "forwardPorts": [8069, 8070],
+    "portsAttributes": {
+        "8069": {"label": "Streamline Store (streamline_vn)", "onAutoForward": "notify"},
+        "8070": {"label": "eLearning (streamline_elearning)", "onAutoForward": "notify"}
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh",
+    "customizations": {
+        "codespaces": {
+            "openFiles": [".devcontainer/README.md"]
+        },
+        "vscode": {
+            "extensions": ["ms-python.python"]
+        }
+    }
+}

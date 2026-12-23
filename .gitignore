@@ -19,3 +19,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Codespaces: generated config, filestore and uploaded backups (.devcontainer/README.md)
+/.codespace-data/
+# Local backups made by .devcontainer/backup-local.ps1: customer data, never commit
+/codespace-backup/

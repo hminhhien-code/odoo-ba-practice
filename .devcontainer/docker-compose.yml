@@ -1,0 +1,27 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    # Share the database container's network, so PostgreSQL is reachable on localhost:5432
+    # and the Odoo ports are forwarded from here.
+    network_mode: service:db
+    depends_on:
+      - db
+
+  db:
+    # Same major version as the local server (pg_dump 19), so its dumps restore here.
+    image: postgres:19-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

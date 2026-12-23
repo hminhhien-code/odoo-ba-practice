@@ -75,3 +75,5 @@ python odoo-bin --addons-path=addons,odoo/addons,../05-source-code/custom_addons
 ```
 
 Cách chạy các script dựng khóa: [05-source-code/scripts/README.md](05-source-code/scripts/README.md).
+
+Chạy trên GitHub Codespaces (Odoo, PostgreSQL và dữ liệu khôi phục từ bản sao lưu local): [.devcontainer/README.md](.devcontainer/README.md).
