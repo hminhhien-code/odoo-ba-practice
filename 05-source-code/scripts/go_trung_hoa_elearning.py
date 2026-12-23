@@ -2,18 +2,19 @@
 # qua một hộp thư thử như Mailtrap.
 #
 # streamline_elearning được sao chép từ streamline_vn và Odoo đã trung hòa bản sao này:
-# đặt cờ database.is_neutralized (hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử"),
-# thêm máy chủ thư giả "neutralization - disable emails" để chặn mọi email, và tắt gần hết
+# đặt cờ database.is_neutralized, bật hai view hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để
+# kiểm thử" (web.neutralize_banner, website.neutralize_ribbon), thêm máy chủ thư giả "neutralization - disable emails" để chặn mọi email, và tắt gần hết
 # các tác vụ tự động (cron), trong đó có cron gửi hàng đợi email.
 #
 # Script làm:
-# - xóa cờ database.is_neutralized;
+# - xóa cờ database.is_neutralized và tắt hai view hiện dòng thông báo;
 # - xóa máy chủ thư giả (máy chủ thư thật thì giữ nguyên);
 # - bật/tắt từng cron theo đúng trạng thái của cron cùng mã trong streamline_vn. Cron chỉ có
 #   ở bản thử (module cài sau khi sao chép) thì giữ nguyên, vì chúng không bị trung hòa.
 #
 # Script không đụng tới:
 # - nhà cung cấp thanh toán: vẫn ở chế độ thử (is_live = False), không thu tiền thật;
+# - robots.txt vẫn chặn máy tìm kiếm, phương thức giao hàng của bên ngoài vẫn tắt;
 # - máy chủ thư Mailtrap: tự thêm trong Thiết lập > Thiết lập chung > Máy chủ gửi Email
 #   (lệnh và thông số ở 05-source-code/scripts/README.md).
 #
@@ -24,6 +25,7 @@ import odoo
 DB_CHO_PHEP = 'streamline_elearning'
 DB_GOC = 'streamline_vn'
 TEN_MAY_CHU_GIA = 'neutralization - disable emails'
+VIEW_THONG_BAO = ('web.neutralize_banner', 'website.neutralize_ribbon')
 
 
 def trang_thai_cron_goc():
@@ -48,6 +50,12 @@ def chay(env):
         print('Đã xóa cờ database.is_neutralized.')
     else:
         print('Cờ database.is_neutralized không còn.')
+
+    cac_view = env['ir.ui.view'].sudo().with_context(active_test=False).search(
+        [('key', 'in', VIEW_THONG_BAO), ('active', '=', True)])
+    if cac_view:
+        cac_view.active = False
+        print(f'Đã tắt view thông báo: {", ".join(cac_view.mapped("key"))}.')
 
     may_chu_gia = env['ir.mail_server'].sudo().with_context(active_test=False).search(
         [('name', '=', TEN_MAY_CHU_GIA)])
@@ -78,6 +86,7 @@ def chay(env):
     if not may_chu:
         print('Chưa có máy chủ thư đi: email sẽ nằm trong hàng đợi và báo lỗi cho tới khi thêm Mailtrap.')
     env.cr.commit()
+    print('Xong. Khởi động lại Odoo để dòng thông báo mất hẳn.')
 
 
 chay(env)  # noqa: F821  (env do odoo-bin shell cung cấp)
