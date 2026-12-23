@@ -85,6 +85,10 @@ def chay(env):
     may_chu = env['ir.mail_server'].sudo().search([])
     if not may_chu:
         print('Chưa có máy chủ thư đi: email sẽ nằm trong hàng đợi và báo lỗi cho tới khi thêm Mailtrap.')
+    if not env.company.alias_domain_id and not tham_so.get_str('mail.default.from'):
+        print('Chưa đặt Tên miền bí danh: email không có người gửi (thông báo huy hiệu, thứ hạng...) sẽ '
+              'báo lỗi "You must either provide a sender address". Đặt trong Thiết lập > Thiết lập chung '
+              '> Thảo luận > Tên miền bí danh, ví dụ streamline.vn.')
     env.cr.commit()
     print('Xong. Khởi động lại Odoo để dòng thông báo mất hẳn.')
 
