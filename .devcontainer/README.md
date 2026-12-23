@@ -62,7 +62,7 @@ Script làm các việc sau với từng database:
 
 Nếu database đã có, script bỏ qua. Muốn thay bằng bản mới thì chạy `bash .devcontainer/restore.sh --force`.
 
-`streamline_elearning` khôi phục xong vẫn ở trạng thái trung hòa: website hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử" và không gửi email. Muốn gửi email qua Mailtrap thì chạy `bash .devcontainer/odoo.sh shell streamline_elearning < ../05-source-code/scripts/go_trung_hoa_elearning.py` rồi thêm máy chủ thư. Cách làm: `05-source-code/scripts/README.md`, mục cuối.
+`streamline_elearning` khôi phục xong vẫn ở trạng thái trung hòa: website hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử" và không gửi email. Muốn gửi email qua Mailtrap thì chạy `bash .devcontainer/odoo.sh shell streamline_elearning < 05-source-code/scripts/go_trung_hoa_elearning.py` rồi thêm máy chủ thư. Cách làm: `05-source-code/scripts/README.md`, mục cuối.
 
 ## 4. Chạy website
 
@@ -94,11 +94,11 @@ Khi Public, ai có link cũng vào được, và bài nghe Streamline chỉ đư
 |---|---|
 | Cập nhật một module sau khi sửa code | `bash .devcontainer/odoo.sh -d streamline_elearning -u website_slides_track --stop-after-init` |
 | Chạy test của một module | `bash .devcontainer/odoo.sh -d streamline_elearning -u website_slides_track --test-tags /website_slides_track --http-port 8079 --stop-after-init`. Test cần bật cổng HTTP, nên dùng cổng riêng để không đụng website đang chạy |
-| Chạy script dựng khóa lái xe | `bash .devcontainer/odoo.sh shell streamline_elearning < ../05-source-code/scripts/dung_khoa_lai_xe.py` |
+| Chạy script dựng khóa lái xe | `bash .devcontainer/odoo.sh shell streamline_elearning < 05-source-code/scripts/dung_khoa_lai_xe.py` |
 | Vào database bằng psql | `PGPASSWORD=odoo psql -h localhost -U odoo streamline_vn` |
 | Sao lưu ngược từ codespace | `PGPASSWORD=odoo pg_dump -h localhost -U odoo -Fc -f streamline_vn.dump streamline_vn` |
 
-Lệnh `shell` chạy từ trong `OdooCE20/`, nên đường dẫn script bắt đầu bằng `../`.
+Chạy các lệnh trên từ gốc repo (`/workspaces/odoo-ba-practice`). Dấu `<` do bash ở thư mục hiện tại mở file, nên đường dẫn script tính từ gốc repo, không có `../`. Odoo vẫn chạy từ trong `OdooCE20/`, nên đường dẫn `../00-input/sources/...` bên trong các script vẫn đúng.
 
 `dung_khoa_lai_xe.py` đọc dữ liệu `00-input/sources/sathachlaixe/`, phần này đã có trong repo.
 
