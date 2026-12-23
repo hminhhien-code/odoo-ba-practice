@@ -118,7 +118,7 @@ Chạy lại được: sản phẩm, tài khoản ngân hàng và người dùng
 `streamline_elearning` là bản sao của `streamline_vn` đã bị Odoo trung hòa (neutralize). Vì vậy website hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử", không gửi được email, và hầu hết tác vụ tự động (cron) bị tắt.
 
 `go_trung_hoa_elearning.py` gỡ trung hòa:
-- xóa cờ `database.is_neutralized`,
+- xóa cờ `database.is_neutralized`, và tắt hai view `web.neutralize_banner`, `website.neutralize_ribbon` hiện dòng thông báo,
 - xóa máy chủ thư giả "neutralization - disable emails",
 - bật hoặc tắt từng cron theo đúng trạng thái của cron cùng mã trong `streamline_vn`. Đã thử trên một bản sao: script bật 24 cron, trong đó có "Mail: Email Queue Manager", và giữ nguyên 3 cron chỉ có ở bản thử.
 
