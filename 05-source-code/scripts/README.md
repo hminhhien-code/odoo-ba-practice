@@ -16,7 +16,8 @@ Mỗi khóa có bài cấu trúc đề, bài luyện tập, bài ôn câu sai v�
 
 Nguồn số liệu:
 - **Câu điểm liệt:** theo phụ lục Công văn 2262/CSGT-P5, ghi sẵn trong script. Không lấy theo app, vì danh sách của app cho hạng A1, A, B1 bị sai.
-- **Bộ 250 câu (A1, A) và 300 câu (B1):** đọc từ `00-input/sources/sathachlaixe/js/pools.js`.
+- **Bộ 250 câu (A1, A) và 300 câu (B1):** ghi sẵn trong script (`BO_CAU_A`, `BO_CAU_B1`), chép từ hai mảng `A_ALL` và `B1_ALL` trong `sathachlaixe/js/pools.js`.
+- **Nội dung câu hỏi, đáp án, lời giải thích và ảnh:** đọc từ `sathachlaixe/data/questions.json` và `sathachlaixe/imgs/questions/`. Script chỉ cần hai mục này của sathachlaixe; các file HTML, `css/`, `js/` và các thư mục ảnh khác không dùng tới.
 - **Số câu theo chương:** khớp với báo chí dẫn Công văn 2262. Riêng hạng A1, A, B1, câu thứ tư của đề là "kỹ thuật lái xe hoặc cấu tạo sửa chữa", nên hai chương này được gộp làm một phần.
 
 ## Cách chạy
