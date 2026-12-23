@@ -62,6 +62,8 @@ Script làm các việc sau với từng database:
 
 Nếu database đã có, script bỏ qua. Muốn thay bằng bản mới thì chạy `bash .devcontainer/restore.sh --force`.
 
+`streamline_elearning` khôi phục xong vẫn ở trạng thái trung hòa: website hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử" và không gửi email. Muốn gửi email qua Mailtrap thì chạy `bash .devcontainer/odoo.sh shell streamline_elearning < ../05-source-code/scripts/go_trung_hoa_elearning.py` rồi thêm máy chủ thư. Cách làm: `05-source-code/scripts/README.md`, mục cuối.
+
 ## 4. Chạy website
 
 Mở hai terminal:
