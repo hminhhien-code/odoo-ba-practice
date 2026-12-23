@@ -127,7 +127,7 @@ Nhà cung cấp thanh toán vẫn ở chế độ thử. Script cần `streamlin
 Trên Codespaces:
 
 ```bash
-bash .devcontainer/odoo.sh shell streamline_elearning < ../05-source-code/scripts/go_trung_hoa_elearning.py
+bash .devcontainer/odoo.sh shell streamline_elearning < 05-source-code/scripts/go_trung_hoa_elearning.py
 ```
 
 Ở máy local:
