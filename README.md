@@ -49,10 +49,11 @@ Mỗi thư mục có `README.md` nói rõ trong đó có gì. Bản cũ của t�
 
 - **Odoo 20.0**: clone từ [github.com/odoo/odoo](https://github.com/odoo/odoo), nhánh `20.0`; bản đã dùng là commit `a84a2d9`. Đặt clone ở thư mục `OdooCE20/` tại gốc repo. Các tài liệu viết trước ngày 22/12/2026 (BRD, SRS, báo cáo đánh giá, tài liệu đầu vào) gọi thư mục này là `Source code/`.
 - **Nguồn bên ngoài** trong `00-input/sources/`:
-  - `sathachlaixe/`: bộ câu hỏi và ảnh mà script đọc vào, clone từ [github.com/vietgameplay/sathachlaixe](https://github.com/vietgameplay/sathachlaixe). Repo này không có giấy phép.
   - `1st_Steamline english Departures/` và `STREAMLINE-ENGLISH/`: sách, bài nghe và dữ liệu website Streamline. Bản quyền của Oxford University Press, chỉ dùng nội bộ.
   - `600-cau-hoi-sat-hach.pdf`: bộ câu hỏi chính thức.
 - `odoo.conf` và các file cấu hình chứa mật khẩu.
+
+`00-input/sources/sathachlaixe/` **có trong repo**, nhưng chỉ giữ phần script cần: `data/` (câu hỏi, đáp án, lời giải thích) và `imgs/questions/` (ảnh câu hỏi). Dữ liệu lấy từ [github.com/vietgameplay/sathachlaixe](https://github.com/vietgameplay/sathachlaixe), commit `da65a76`. Repo gốc không có giấy phép, nên quyền sử dụng lại chưa được làm rõ.
 
 ## 4. Chạy cùng Odoo
 
