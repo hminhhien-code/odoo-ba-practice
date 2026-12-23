@@ -112,3 +112,55 @@ cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odo
 ```
 
 Chạy lại được: sản phẩm, tài khoản ngân hàng và người dùng đã có thì được dùng lại. Không chạy trên hệ thống thật khi chưa giải quyết bản quyền và chưa thay số tài khoản thật (BRD v0.8, CR-02).
+
+# Gỡ trung hòa bản thử và gửi email qua Mailtrap
+
+`streamline_elearning` là bản sao của `streamline_vn` đã bị Odoo trung hòa (neutralize). Vì vậy website hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử", không gửi được email, và hầu hết tác vụ tự động (cron) bị tắt.
+
+`go_trung_hoa_elearning.py` gỡ trung hòa:
+- xóa cờ `database.is_neutralized`,
+- xóa máy chủ thư giả "neutralization - disable emails",
+- bật hoặc tắt từng cron theo đúng trạng thái của cron cùng mã trong `streamline_vn`. Đã thử trên một bản sao: script bật 24 cron, trong đó có "Mail: Email Queue Manager", và giữ nguyên 3 cron chỉ có ở bản thử.
+
+Nhà cung cấp thanh toán vẫn ở chế độ thử. Script cần `streamline_vn` nằm trên cùng máy chủ PostgreSQL, và chạy lại được.
+
+Trên Codespaces:
+
+```bash
+bash .devcontainer/odoo.sh shell streamline_elearning < ../05-source-code/scripts/go_trung_hoa_elearning.py
+```
+
+Ở máy local:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\go_trung_hoa_elearning.py"
+```
+
+Chạy script khi Odoo đang chạy cũng được, nhưng phải khởi động lại Odoo thì dòng thông báo mới mất.
+
+Khôi phục lại `streamline_elearning` từ bản sao lưu (ví dụ `restore.sh --force`) sẽ đưa bản thử về trạng thái trung hòa. Khi đó chạy lại script.
+
+## Thêm Mailtrap
+
+Mailtrap (Email Testing) nhận mọi email Odoo gửi vào một hộp thư ảo, không email nào tới người thật.
+
+1. Tạo tài khoản ở mailtrap.io, vào **Email Testing → Inboxes → My Inbox → Integration → SMTP**. Ghi lại Host, Port, Username, Password.
+2. Trong Odoo (cổng 8070), đăng nhập `admin`, vào **Thiết lập → Thiết lập chung**, phần **Thảo luận**. Bật **Sử dụng Máy chủ email tùy chỉnh**, bấm **Máy chủ gửi Email**, rồi **Mới**. Có thể vào thẳng `/odoo/action-base.action_ir_mail_server_list`.
+3. Điền thông tin máy chủ:
+
+   | Ô | Giá trị |
+   |---|---|
+   | Tên | Mailtrap |
+   | Máy chủ SMTP | `sandbox.smtp.mailtrap.io` |
+   | Cổng SMTP | `2525`. Nếu không được, thử `587`. Codespaces có thể chặn cổng 25 |
+   | Mã hóa Kết nối | TLS (STARTTLS), chỉ mã hóa |
+   | Xác thực với | Tên đăng nhập |
+   | Tên đăng nhập, Mật khẩu | Lấy ở bước 1. Tự nhập, không dán vào tài liệu hay chat |
+
+4. Bấm **Kiểm tra kết nối**, rồi **Lưu**.
+
+Khi máy chủ đã chạy, cron "Mail: Email Queue Manager" gửi các email đang chờ. Lúc thử có 8 email: thông báo huy hiệu, hoàn thành khóa, phân công đơn hàng. Muốn gửi ngay thì mở cron đó trong **Thiết lập → Kỹ thuật → Tác vụ đã lên lịch** (cần bật chế độ nhà phát triển) và bấm **Chạy thủ công**.
+
+Để thử, vào `/web/signup` tạo tài khoản học viên mới, hoặc bấm "Quên mật khẩu" ở `/web/reset_password`. Email sẽ hiện trong hộp thư Mailtrap.
