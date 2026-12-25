@@ -9,6 +9,15 @@
 
 Mỗi thư mục con có `archive/` chứa các bản cũ (BRD v0.1–v0.6, URD v0.1, SRS v0.1–v0.2).
 
+## Dự án thứ hai: bán khóa học online
+
+Bộ tài liệu này độc lập với khóa ôn thi lý thuyết lái xe ở trên. Các mã BR, RULE và Q của hai dự án không liên quan đến nhau.
+
+| Thư mục | Bản hiện hành |
+|---|---|
+| [01-brd/course-sales/](01-brd/course-sales/) | `BRD_OdooCourseSales_v0.10.md` (+ bản Word): bán khóa học online như một loại hàng hóa mới của cửa hàng sách |
+| [02-product-backlog/course-sales/](02-product-backlog/course-sales/) | `URD_OdooCourseSales_v0.6.md` (+ bản Word): flow, màn hình, ERP giả lập và ERD. `images/`: 6 hình dùng trong URD |
+
 ## Đầu vào
 
 - `00-input/*`.
