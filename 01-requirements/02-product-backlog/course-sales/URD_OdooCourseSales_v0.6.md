@@ -4,9 +4,9 @@
 |---|---|
 | Phiên bản | v0.6 (bản nháp để rà soát) |
 | Ngày | 25/12/2026 |
-| Người lập | Lập cho Lana, Senior Business Analyst |
+| Người lập | Group1_AIBA03 |
 | Trạng thái | Bản nháp, chưa phê duyệt |
-| Căn cứ | `BRD_OdooCourseSales_v0.10`, các quyết định của Lana ngày 22 và 25/12/2026, và source code: Odoo Community 20.0 cùng bốn module tự viết trong `odoo-ba-practice` |
+| Căn cứ | `BRD_OdooCourseSales_v0.10`, các quyết định của Group1_AIBA03 ngày 22 và 25/12/2026, và source code: Odoo Community 20.0 cùng bốn module tự viết trong `odoo-ba-practice` |
 
 **Lịch sử thay đổi**
 
@@ -15,9 +15,9 @@
 | v0.1 | 22/12/2026 | Bản nháp đầu tiên |
 | v0.2 | 23/12/2026 | Sửa nguyên nhân lỗi 403 ở mục 6: lỗi do module tự viết `website_slides_track`, không phải do Odoo chuẩn, và đã được sửa. Tách quy tắc về số lượt thi thành RULE-33 theo BRD v0.5. |
 | v0.3 | 25/12/2026 | Sửa cách phân biệt trial và premium: khách chưa đăng nhập chỉ nhìn thấy khóa trial, khách đã đăng nhập nhìn thấy cả hai. Thêm mục 2.1 và Hình 1 cho luồng khách chưa đăng nhập. Hình 2 bắt đầu từ lúc khách đã đăng nhập. Sửa RULE-28, RULE-40, RULE-41, thêm RULE-34, BR-046. Đóng Q-40, thêm Q-49 và Q-50. |
-| v0.4 | 25/12/2026 | Ghi nhận năm quyết định của Lana: khóa trial không hết hạn (RULE-35); không dùng COD cho đơn có khóa thu phí (RULE-36); khách chỉ mua sách không bắt buộc có tài khoản (RULE-37); chặn trang sản phẩm của khóa premium khi chưa đăng nhập (BR-046); hiện lời mời đăng nhập (BR-047). Đóng Q-08, Q-47, Q-49, Q-50. |
-| v0.5 | 25/12/2026 | Thêm quy tắc hoàn tiền theo quyết định của Lana: không giới hạn thời gian hoặc điều kiện, nhân viên phê duyệt (RULE-38). Bổ sung các bước hoàn tiền ở mục 3.5 và quyền cần có ở mục 1.3. Lana xác nhận đơn có cả sách và khóa thu phí không dùng được COD, và lời mời đăng nhập không nêu tên khóa premium. Đóng Q-10a. |
-| v0.6 | 25/12/2026 | Ba quyết định của Lana: chuyển khoản tính 1 năm từ ngày nhận được tiền (RULE-22), được hoàn riêng toàn bộ tiền khóa học trong đơn có sách (RULE-23), vẫn xem được chứng chỉ cũ khi quyền học đã đóng (RULE-39). Lana đồng ý các đề xuất còn lại: thi thử không giới hạn số lượt (RULE-46), bỏ phần địa chỉ ở phase 1 cho đơn chỉ có khóa học (BR-041), đơn vị vận chuyển lấy sách từ kho của doanh nghiệp trong bản giả lập. BR-040 đến BR-044 chuyển thành đã xác nhận. Đóng Q-10b, Q-13, Q-22, Q-41, Q-46; thu hẹp Q-44. |
+| v0.4 | 25/12/2026 | Ghi nhận năm quyết định của Group1_AIBA03: khóa trial không hết hạn (RULE-35); không dùng COD cho đơn có khóa thu phí (RULE-36); khách chỉ mua sách không bắt buộc có tài khoản (RULE-37); chặn trang sản phẩm của khóa premium khi chưa đăng nhập (BR-046); hiện lời mời đăng nhập (BR-047). Đóng Q-08, Q-47, Q-49, Q-50. |
+| v0.5 | 25/12/2026 | Thêm quy tắc hoàn tiền theo quyết định của Group1_AIBA03: không giới hạn thời gian hoặc điều kiện, nhân viên phê duyệt (RULE-38). Bổ sung các bước hoàn tiền ở mục 3.5 và quyền cần có ở mục 1.3. Group1_AIBA03 xác nhận đơn có cả sách và khóa thu phí không dùng được COD, và lời mời đăng nhập không nêu tên khóa premium. Đóng Q-10a. |
+| v0.6 | 25/12/2026 | Ba quyết định của Group1_AIBA03: chuyển khoản tính 1 năm từ ngày nhận được tiền (RULE-22), được hoàn riêng toàn bộ tiền khóa học trong đơn có sách (RULE-23), vẫn xem được chứng chỉ cũ khi quyền học đã đóng (RULE-39). Group1_AIBA03 đồng ý các đề xuất còn lại: thi thử không giới hạn số lượt (RULE-46), bỏ phần địa chỉ ở phase 1 cho đơn chỉ có khóa học (BR-041), đơn vị vận chuyển lấy sách từ kho của doanh nghiệp trong bản giả lập. BR-040 đến BR-044 chuyển thành đã xác nhận. Đóng Q-10b, Q-13, Q-22, Q-41, Q-46; thu hẹp Q-44. |
 
 **Cách đọc tài liệu**
 
@@ -63,7 +63,7 @@ Doanh nghiệp đang bán sách trực tuyến và muốn bán **khóa học onl
 | **Nhân viên quản lý đơn hàng** | Theo dõi đơn, xác nhận chuyển khoản, hủy đơn, phê duyệt và thực hiện hoàn tiền toàn bộ | Sales: xem mọi đơn hàng. Thêm quyền Invoicing để tạo credit note |
 | **Quản trị viên** | Tạo và cập nhật khóa học, câu hỏi, mức phí, thiết lập | Quản lý eLearning, quyền Survey và Website |
 
-### 1.4 Bối cảnh nghiệp vụ (giả thiết của Lana)
+### 1.4 Bối cảnh nghiệp vụ (giả thiết của Group1_AIBA03)
 
 - Doanh nghiệp có kho sách tại trụ sở và kết nối với các nhà cung cấp để hiển thị sách.
 - Khách thanh toán bằng thẻ, chuyển khoản hoặc COD. COD không áp dụng cho đơn có khóa thu phí.
@@ -337,7 +337,7 @@ COD chỉ hiện khi cách giao hàng cho phép. Đơn chỉ có khóa học kh�
 
 ### 3.3 Phần ERP giả lập
 
-Odoo Community đã có sẵn các module này. Dự án dùng chính chúng với dữ liệu mẫu làm ERP giả lập (Lana đã đồng ý), nên không phải vẽ màn hình giả.
+Odoo Community đã có sẵn các module này. Dự án dùng chính chúng với dữ liệu mẫu làm ERP giả lập (Group1_AIBA03 đã đồng ý), nên không phải vẽ màn hình giả.
 
 | Phần giả lập | Được gọi khi | Dữ liệu gửi | Dữ liệu nhận | Module Odoo | Việc cần làm |
 |---|---|---|---|---|---|
@@ -459,7 +459,7 @@ Tên bảng và trường là tên thật trong PostgreSQL, đã đối chiếu 
 
 ## 5. Yêu cầu người dùng bổ sung
 
-Các yêu cầu này làm rõ thêm BRD. Tất cả đã được Lana **đồng ý** ngày 25/12/2026.
+Các yêu cầu này làm rõ thêm BRD. Tất cả đã được Group1_AIBA03 **đồng ý** ngày 25/12/2026.
 
 | ID | Yêu cầu | Người dùng | BRD | Giai đoạn | Trạng thái |
 |---|---|---|---|---|---|

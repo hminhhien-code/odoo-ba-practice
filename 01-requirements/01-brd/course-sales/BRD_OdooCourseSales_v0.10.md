@@ -4,7 +4,7 @@
 |---|---|
 | Phiên bản | v0.10 (bản nháp để rà soát) |
 | Ngày | 25/12/2026 |
-| Người lập | Lập cho Lana, Senior Business Analyst |
+| Người lập | Group1_AIBA03 |
 | Nhà tài trợ dự án (sponsor) | TBD (Q-15) |
 | Trạng thái | Bản nháp, chưa phê duyệt |
 
@@ -27,26 +27,26 @@
 
 | ID | Nguồn | Ngày |
 |---|---|---|
-| S1 | Lana, yêu cầu đầu tiên: thêm module tạo và bán khóa học online, dựa trên eLearning và Survey của Odoo | 22/12/2026 |
-| S2 | Lana, quyết định về nền tảng, thời hạn học và hoàn tiền | 22/12/2026 |
-| S3 | Lana, yêu cầu viết URD: bối cảnh bán sách, nhóm người dùng, giai đoạn 1, mô phỏng ERP | 22/12/2026 |
-| S4 | Lana, quyết định về ngày bắt đầu tính thời hạn và hoàn tiền toàn bộ | 22/12/2026 |
+| S1 | Group1_AIBA03, yêu cầu đầu tiên: thêm module tạo và bán khóa học online, dựa trên eLearning và Survey của Odoo | 22/12/2026 |
+| S2 | Group1_AIBA03, quyết định về nền tảng, thời hạn học và hoàn tiền | 22/12/2026 |
+| S3 | Group1_AIBA03, yêu cầu viết URD: bối cảnh bán sách, nhóm người dùng, giai đoạn 1, mô phỏng ERP | 22/12/2026 |
+| S4 | Group1_AIBA03, quyết định về ngày bắt đầu tính thời hạn và hoàn tiền toàn bộ | 22/12/2026 |
 | S5 | `FeatureAnalysis_OdooCourseSales_v0.1` và `FlowAnalysis_OdooCourseSales_v0.1` (đọc mã nguồn Odoo) | 22/12/2026 |
-| S6 | Lana, mô tả flow từ khách chưa đăng nhập đến hoàn thành khóa học, theo source code hiện có | 22/12/2026 |
-| S7 | Lana, yêu cầu bỏ phần gia hạn và chuyển sang tiếng Việt | 23/12/2026 |
+| S6 | Group1_AIBA03, mô tả flow từ khách chưa đăng nhập đến hoàn thành khóa học, theo source code hiện có | 22/12/2026 |
+| S7 | Group1_AIBA03, yêu cầu bỏ phần gia hạn và chuyển sang tiếng Việt | 23/12/2026 |
 | S8 | Source code dự án: `hminhhien-code/odoo-ba-practice`, commit `25388e7`, thư mục `05-source-code/custom_addons` | 22/12/2026 |
-| S9 | Lana, xác nhận giữ hai phần làm mới, dùng phiên bản theo source code, và quy tắc hết hạn của khóa miễn phí | 23/12/2026 |
-| S10 | Lana, quyết định về giữ tiến độ, khóa miễn phí chuyển sang thu phí và mua lại khóa thu phí | 23/12/2026 |
-| S11 | Lana, quyết định: năm trả phí tính từ ngày thanh toán; giữ kết quả và chứng chỉ cũ | 23/12/2026 |
-| S12 | Lana, đồng ý với giả định về số lần thi | 23/12/2026 |
-| S13 | Lana, làm rõ khóa trial và premium theo trạng thái đăng nhập | 25/12/2026 |
-| S14 | Lana, đồng ý chuyển khách chưa đăng nhập đến trang đăng nhập khi mở đường dẫn trực tiếp của khóa premium | 25/12/2026 |
+| S9 | Group1_AIBA03, xác nhận giữ hai phần làm mới, dùng phiên bản theo source code, và quy tắc hết hạn của khóa miễn phí | 23/12/2026 |
+| S10 | Group1_AIBA03, quyết định về giữ tiến độ, khóa miễn phí chuyển sang thu phí và mua lại khóa thu phí | 23/12/2026 |
+| S11 | Group1_AIBA03, quyết định: năm trả phí tính từ ngày thanh toán; giữ kết quả và chứng chỉ cũ | 23/12/2026 |
+| S12 | Group1_AIBA03, đồng ý với giả định về số lần thi | 23/12/2026 |
+| S13 | Group1_AIBA03, làm rõ khóa trial và premium theo trạng thái đăng nhập | 25/12/2026 |
+| S14 | Group1_AIBA03, đồng ý chuyển khách chưa đăng nhập đến trang đăng nhập khi mở đường dẫn trực tiếp của khóa premium | 25/12/2026 |
 | S15 | Kết quả chạy thử hiển thị khóa trial và premium trên Odoo 20, thực hiện khi viết URD | 25/12/2026 |
-| S16 | Lana, đồng ý năm đề xuất về khóa premium, khóa trial, tài khoản và COD | 25/12/2026 |
-| S17 | Lana, quyết định: hoàn tiền không có giới hạn, do nhân viên xử lý phê duyệt | 25/12/2026 |
-| S18 | Lana, đồng ý hai điểm bổ sung về COD cho đơn có cả sách và về lời mời đăng nhập | 25/12/2026 |
-| S19 | Lana, đồng ý ba đề xuất về hoàn riêng tiền khóa học, xem chứng chỉ cũ và ngày tính khi chuyển khoản | 25/12/2026 |
-| S20 | Lana, đồng ý tất cả các phần đề xuất | 25/12/2026 |
+| S16 | Group1_AIBA03, đồng ý năm đề xuất về khóa premium, khóa trial, tài khoản và COD | 25/12/2026 |
+| S17 | Group1_AIBA03, quyết định: hoàn tiền không có giới hạn, do nhân viên xử lý phê duyệt | 25/12/2026 |
+| S18 | Group1_AIBA03, đồng ý hai điểm bổ sung về COD cho đơn có cả sách và về lời mời đăng nhập | 25/12/2026 |
+| S19 | Group1_AIBA03, đồng ý ba đề xuất về hoàn riêng tiền khóa học, xem chứng chỉ cũ và ngày tính khi chuyển khoản | 25/12/2026 |
+| S20 | Group1_AIBA03, đồng ý tất cả các phần đề xuất | 25/12/2026 |
 
 Mã từ 040 trở lên dùng chung với URD. Mã yêu cầu nối tiếp từ S5, nên BR-001 có cùng ý nghĩa trong mọi tài liệu. Mã đã bỏ không được dùng lại.
 
@@ -109,10 +109,10 @@ Chưa có chỉ tiêu nào được cung cấp. Các ô TBD không phải là ư
 
 | Hạng mục | Lý do |
 |---|---|
-| Gia hạn sớm khóa thu phí khi quyền học còn hiệu lực, kèm giảm giá và cộng dồn thời gian | Lana yêu cầu bỏ vì không có trong source code (S7). Đăng ký lại, mua lại sau khi hết hạn và 1 tháng tự động gia hạn (RULE-31) vẫn trong phạm vi. |
+| Gia hạn sớm khóa thu phí khi quyền học còn hiệu lực, kèm giảm giá và cộng dồn thời gian | Group1_AIBA03 yêu cầu bỏ vì không có trong source code (S7). Đăng ký lại, mua lại sau khi hết hạn và 1 tháng tự động gia hạn (RULE-31) vẫn trong phạm vi. |
 | Kết nối thật với ERP, nhà cung cấp, đơn vị vận chuyển hoặc kế toán | Doanh nghiệp chưa có ERP thật (S3) |
 | Thay đổi cách bán, lưu kho hoặc giao sách | Đây là bối cảnh của hành trình, không phải phần thay đổi. Cần xác nhận (Q-18). |
-| Hoàn tiền một phần của một khóa học | Lana đã quyết định (S4) |
+| Hoàn tiền một phần của một khóa học | Group1_AIBA03 đã quyết định (S4) |
 | Mua suất học cho người khác, nhiều gói giá cho một khóa, chia doanh thu cho giảng viên, bảo vệ video nâng cao | Chưa được yêu cầu. Đây là các điểm BR-003, BR-004, BR-010 và BR-005 trong S5. |
 
 ## 5. Các bên liên quan
@@ -127,7 +127,7 @@ Chưa có chỉ tiêu nào được cung cấp. Các ô TBD không phải là ư
 
 ### Phân công trách nhiệm (RACI)
 
-R = thực hiện, A = chịu trách nhiệm cuối cùng, C = được tham vấn, I = được thông báo. Lana đã đồng ý bảng này (S20). Tên người cụ thể: TBD (Q-15).
+R = thực hiện, A = chịu trách nhiệm cuối cùng, C = được tham vấn, I = được thông báo. Group1_AIBA03 đã đồng ý bảng này (S20). Tên người cụ thể: TBD (Q-15).
 
 | Quyết định | Nhà tài trợ | Business Analyst | Quản trị viên | Nhân viên đơn hàng | Kế toán |
 |---|---|---|---|---|---|
@@ -176,7 +176,7 @@ Ví dụ cho RULE-31, với ngày minh họa ở trên: nếu khóa miễn phí 
 
 ## 8. Yêu cầu nghiệp vụ
 
-**Đã xác nhận** nghĩa là Lana đã nêu hoặc đã đồng ý với đề xuất. Mức ưu tiên cũng đã được Lana đồng ý (S20).
+**Đã xác nhận** nghĩa là Group1_AIBA03 đã nêu hoặc đã đồng ý với đề xuất. Mức ưu tiên cũng đã được Group1_AIBA03 đồng ý (S20).
 
 ### 8.1 Từ giai đoạn 1
 
@@ -278,7 +278,7 @@ Khả năng xảy ra và mức ảnh hưởng là nhận định ban đầu, c�
 
 ## 14. Câu hỏi mở
 
-Lana phụ trách các câu hỏi cho đến khi có nhà tài trợ dự án. Q-04 đến Q-07, Q-11 và Q-14 vẫn mở trong S5 và không cản trở tài liệu này. Cột "Hướng đang dùng" áp dụng cho đến khi có câu trả lời khác.
+Group1_AIBA03 phụ trách các câu hỏi cho đến khi có nhà tài trợ dự án. Q-04 đến Q-07, Q-11 và Q-14 vẫn mở trong S5 và không cản trở tài liệu này. Cột "Hướng đang dùng" áp dụng cho đến khi có câu trả lời khác.
 
 | ID | Câu hỏi | Hướng đang dùng | Ảnh hưởng đến |
 |---|---|---|---|
