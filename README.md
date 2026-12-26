@@ -40,6 +40,7 @@ Mỗi thư mục có `README.md` nói rõ trong đó có gì. Bản cũ của t�
 | Thư mục / file | Nội dung |
 |---|---|
 | [docs/TAI-LIEU-BAN-GIAO.md](docs/TAI-LIEU-BAN-GIAO.md) | Tài liệu bàn giao hệ thống Streamline Store: cách chạy, sao lưu, các khóa học đã dựng |
+| [demo/](demo/) | Bộ demo chạy trên GitHub Codespaces: khóa học mẫu, kịch bản và cách mở lại |
 | `docs/exports/` | Gói file Word gửi cho người duyệt |
 | `CLAUDE.md` | Hướng dẫn workspace cho Claude Code |
 | `OdooCE20/` | Mã nguồn Odoo 20.0, không có trong repo (xem mục 3) |

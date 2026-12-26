@@ -120,6 +120,17 @@ class TestSlideTrack(HttpCase):
         self.assertIn(f'/slides/slide/{self.env["ir.http"]._slug(self.lesson_a)}', page)
         self.assertNotIn(f'/slides/slide/{self.env["ir.http"]._slug(self.lesson_b1)}', page)
 
+    def test_member_opens_every_lesson_of_a_section(self):
+        """ Opening an article completes it and recomputes the progress, which must not
+        prevent the page from reading the completion of the other lessons. """
+        membership = self._join(self.learner)
+        self.authenticate('track_learner', 'track_learner')
+        for lesson in (self.lesson_common, self.lesson_b1, self.lesson_b2):
+            response = self.url_open(f'/slides/slide/{lesson.id}?fullscreen=1')
+            self.assertEqual(response.status_code, 200, lesson.name)
+        self.assertEqual(membership.completion, 100)
+        self.assertEqual(membership.member_status, 'completed')
+
     def test_switch_to_track_of_another_course_is_refused(self):
         self.authenticate(None, None)
         other = self.env['slide.channel'].create({
