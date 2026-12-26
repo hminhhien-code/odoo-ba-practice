@@ -8,6 +8,7 @@ Mã nguồn gốc của Odoo 20.0 nằm ở `OdooCE20/` tại gốc repo, không
 | `custom_addons/survey_answer_review/` | Giải thích đáp án và cho làm lại các câu sai sau khi nộp bài (Surveys) |
 | `custom_addons/website_slides_track/` | Một khóa eLearning có nhiều lộ trình (hạng lái xe, trình độ tiếng Anh…) |
 | `custom_addons/website_slides_quiz_retake/` | Cho học viên làm lại trắc nghiệm của bài học |
+| `custom_addons/course_sale_accounting/` | Hạch toán đơn sách và khóa học online: phân bổ doanh thu khóa học, xác nhận tiền chuyển khoản và COD, hoàn tiền, đối soát cổng thanh toán, bảng cân đối phát sinh. Dựng bản chạy thử: [scripts/ke_toan/](scripts/ke_toan/README.md) |
 | `scripts/` | Script dựng khóa ôn thi lý thuyết lái xe và khóa Streamline English Departures. Xem [scripts/README.md](scripts/README.md) |
 
 ## Chạy

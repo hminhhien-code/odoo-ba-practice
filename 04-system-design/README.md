@@ -1,6 +1,6 @@
 # 04-system-design: Thiết kế hệ thống (Bước 5)
 
-**Chưa có tài liệu riêng.**
+Tài liệu hiện có: [thiết kế hạch toán và thanh toán cho bán sách và khóa học online](course-sales/AccountingDesign_OdooCourseSales_v0.1.md) (có bản `.docx` cùng thư mục). Phần khóa lý thuyết lái xe chưa có tài liệu riêng.
 
 Hệ thống là Odoo Community 20.0, không phải ứng dụng viết mới, nên phần lớn thiết kế là chọn module có sẵn và cấu hình. Hiện các nội dung kỹ thuật đang nằm trong SRS v0.3 (`01-requirements/03-supplementary/`): ràng buộc kỹ thuật, các module viết thêm, phân quyền.
 

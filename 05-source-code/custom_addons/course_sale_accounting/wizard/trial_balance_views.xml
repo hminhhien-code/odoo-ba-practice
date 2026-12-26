@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="trial_balance_view_form" model="ir.ui.view">
+        <field name="name">trial.balance.view.form</field>
+        <field name="model">trial.balance</field>
+        <field name="arch" type="xml">
+            <form string="Trial Balance">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_open_lines" type="object" string="View" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="trial_balance_line_view_list" model="ir.ui.view">
+        <field name="name">trial.balance.line.view.list</field>
+        <field name="model">trial.balance.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" action="action_open_journal_items" type="object" limit="500">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="opening_debit" sum="Total"/>
+                <field name="opening_credit" sum="Total"/>
+                <field name="debit" sum="Total"/>
+                <field name="credit" sum="Total"/>
+                <field name="closing_debit" sum="Total"/>
+                <field name="closing_credit" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="trial_balance_action" model="ir.actions.act_window">
+        <field name="name">Trial Balance</field>
+        <field name="res_model">trial.balance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="trial_balance_menu" action="trial_balance_action"
+              parent="account.account_reports_legal_statements_menu"
+              groups="account.group_account_readonly" sequence="1"/>
+
+</odoo>

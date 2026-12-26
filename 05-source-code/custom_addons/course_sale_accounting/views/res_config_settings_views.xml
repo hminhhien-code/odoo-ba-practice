@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.course.sale.accounting</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="invoicing_settings" position="after">
+                <block title="Book and Course Sales" name="course_sale_accounting">
+                    <setting id="course_revenue" string="Course Revenue" company_dependent="1"
+                             help="Recognize the revenue of paid courses over the access period. Use 0 months to recognize it at once.">
+                        <div class="mt8">
+                            <field name="course_revenue_months" class="w-25"/> months
+                        </div>
+                        <div class="row" invisible="not course_revenue_months">
+                            <label for="course_deferred_account_id" class="col-lg-5"/>
+                            <field name="course_deferred_account_id" class="col-lg-7"
+                                   required="course_revenue_months != 0"/>
+                            <label for="course_revenue_journal_id" class="col-lg-5"/>
+                            <field name="course_revenue_journal_id" class="col-lg-7"/>
+                        </div>
+                    </setting>
+                    <setting id="sale_returns" string="Sales Returns" company_dependent="1"
+                             help="Account debited when an order is refunded.">
+                        <field name="sale_return_account_id"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+
+</odoo>
