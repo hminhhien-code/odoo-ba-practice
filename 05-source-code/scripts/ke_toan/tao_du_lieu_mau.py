@@ -93,6 +93,8 @@ def cau_hinh_thanh_toan(env):
     cod = env['payment.provider'].search([('custom_mode', '=', 'cash_on_delivery')], limit=1)
     env['payment.provider'].search([('custom_mode', '=', 'pay_on_invoice')]).is_published = False
     demo.name = 'Thẻ (giả lập)'
+    # Nút thanh toán nhanh trong giỏ hàng bỏ qua bước địa chỉ, nên đơn của khách vãng lai mang tên "Public user".
+    demo.allow_express_checkout = False
     demo.with_context(active_test=False).payment_method_ids.name = 'Thẻ (giả lập)'
     for cong in demo | chuyen_khoan | cod:
         cong.write({'journal_id': ngan_hang.id, 'is_published': True})
