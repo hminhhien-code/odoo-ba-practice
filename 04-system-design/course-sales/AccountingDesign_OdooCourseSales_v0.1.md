@@ -35,7 +35,7 @@
 | Mã | Quy tắc | Trạng thái |
 |---|---|---|
 | RULE-50 | Tiền khóa thu phí ghi vào doanh thu chưa thực hiện (3387) khi xuất hóa đơn. Cuối mỗi tháng chuyển sang doanh thu theo số ngày học, trong 12 tháng. | Đề xuất (Q-45) |
-| RULE-51 | Doanh thu sách ghi khi giao sách, cùng lúc với giá vốn. | Đề xuất (Q-56) |
+| RULE-51 | Doanh thu sách ghi khi giao sách, cùng lúc với giá vốn. | Đề xuất (Q-61) |
 | RULE-52 | Tiền thẻ ghi vào tiền đang chuyển (113), chuyển sang ngân hàng (112) khi đối soát. | Đề xuất (Q-45) |
 | RULE-53 | Tiền chuyển khoản và COD ghi thẳng vào ngân hàng khi nhân viên bấm **Đã nhận tiền**. | Đề xuất (Q-45) |
 | RULE-54 | Khi hoàn tiền, phần chưa phân bổ được xóa khỏi 3387. Phần đã ghi doanh thu được ghi giảm ở 521. | Đề xuất (Q-45) |
@@ -107,12 +107,12 @@ Sau bước này, 3387 của đơn về 0, các kỳ phân bổ còn lại bị 
 
 | Chủ đề | Nội dung | Ảnh hưởng |
 |---|---|---|
-| Chế độ kế toán | [Thông tư 99/2025/TT-BTC](https://luatvietnam.vn/thue-phi-le-phi/diem-moi-cua-thong-tu-99-ve-che-do-ke-toan-doanh-nghiep-565-105064-article.html) thay Thông tư 200 từ 01/01/2026. Doanh nghiệp nhỏ và vừa [vẫn được dùng Thông tư 133](https://newca.vn/thong-tu-133-con-ap-dung-khong). | Q-55 |
+| Chế độ kế toán | [Thông tư 99/2025/TT-BTC](https://luatvietnam.vn/thue-phi-le-phi/diem-moi-cua-thong-tu-99-ve-che-do-ke-toan-doanh-nghiep-565-105064-article.html) thay Thông tư 200 từ 01/01/2026. Doanh nghiệp nhỏ và vừa [vẫn được dùng Thông tư 133](https://newca.vn/thong-tu-133-con-ap-dung-khong). | Q-60 |
 | Tài khoản trong Odoo | Mô tả của `l10n_vn` ghi Thông tư 200, nhưng danh sách tài khoản đã theo một số tên mới, ví dụ 112 "Tiền gửi không kỳ hạn" và 215. Chưa đối chiếu từng tài khoản với thông tư. | Kế toán cần rà soát |
 | Tài khoản cấp 2 của 511 | Theo [MISA](https://helpact.misa.vn/kb/tong-hop-cac-diem-thay-doi-trong-thong-tu-99-thay-the-thong-tu-200/), Thông tư 99 không bắt buộc cấp 2 cho 511 và 521. Hệ thống mẫu mở 5111 cho sách và 5113 cho khóa học. | Q-45 |
 | Thời điểm lập hóa đơn | Theo [bài tóm tắt Nghị định 254/2026/NĐ-CP](https://ketoanleanh.edu.vn/kinh-nghiem-ke-toan/thoi-diem-lap-hoa-don-dien-tu.html): hàng hóa lập khi chuyển giao; dịch vụ thu tiền trước lập khi thu tiền. | Phù hợp với BR-052 |
-| Thuế GTGT của sách | [Luật Thuế GTGT 2024](https://thuvienphapluat.vn/hoi-dap-phap-luat/sach-chiu-thue-suat-thue-gtgt-bao-nhieu-phan-tram-tu-ngay-172025-138040593.html): sách giáo khoa, giáo trình, sách khoa học - kỹ thuật và một số loại khác không chịu thuế; sách còn lại 5%. | Q-57 |
-| Thuế GTGT của khóa học | [Có thể không chịu thuế hoặc chịu 8% đến 10%](https://taca.com.vn/dao-tao-truc-tuyen-co-chiu-thue-gtgt-khong/), tùy giấy phép giáo dục và cách dạy. Mẫu đang dùng 10%, là mức mặc định của Odoo. | Q-57 |
+| Thuế GTGT của sách | [Luật Thuế GTGT 2024](https://thuvienphapluat.vn/hoi-dap-phap-luat/sach-chiu-thue-suat-thue-gtgt-bao-nhieu-phan-tram-tu-ngay-172025-138040593.html): sách giáo khoa, giáo trình, sách khoa học - kỹ thuật và một số loại khác không chịu thuế; sách còn lại 5%. | Q-62 |
+| Thuế GTGT của khóa học | [Có thể không chịu thuế hoặc chịu 8% đến 10%](https://taca.com.vn/dao-tao-truc-tuyen-co-chiu-thue-gtgt-khong/), tùy giấy phép giáo dục và cách dạy. Mẫu đang dùng 10%, là mức mặc định của Odoo. | Q-62 |
 
 Phần lớn nguồn trên là bài tóm tắt, không phải văn bản gốc.
 
@@ -128,13 +128,13 @@ Phần lớn nguồn trên là bài tóm tắt, không phải văn bản gốc.
 
 ## 7. Câu hỏi mở
 
-Các câu dưới đây dành cho kế toán trưởng. Q-55 đến Q-57 là câu mới.
+Các câu dưới đây dành cho kế toán trưởng. Q-60 đến Q-62 là câu mới.
 
 | Mã | Câu hỏi | Hệ thống mẫu đang dùng |
 |---|---|---|
 | Q-14 | Hủy đơn mà không hoàn tiền thì xử lý hóa đơn và quyền học thế nào? | Như Odoo có sẵn: khóa học vẫn mở |
 | Q-44 | Hóa đơn khóa học có cần địa chỉ của khách không? | Hỏi đủ địa chỉ |
 | Q-45 | Khóa học hạch toán vào tài khoản doanh thu và chi phí nào? | 3387, 5113 và 521. Chi phí sản xuất khóa học: TBD |
-| Q-55 | Doanh nghiệp áp dụng Thông tư 99 hay Thông tư 133? | Hệ thống tài khoản có sẵn của Odoo |
-| Q-56 | Doanh thu khóa học ghi dần 12 tháng hay ghi ngay? Doanh thu sách ghi khi giao có đúng không? | Khóa học ghi dần theo ngày; sách ghi khi giao |
-| Q-57 | Thuế suất GTGT của từng loại sách, khóa học và phí giao hàng là bao nhiêu? | Sách 5%, khóa học 10%, phí giao hàng 8% |
+| Q-60 | Doanh nghiệp áp dụng Thông tư 99 hay Thông tư 133? | Hệ thống tài khoản có sẵn của Odoo |
+| Q-61 | Doanh thu khóa học ghi dần 12 tháng hay ghi ngay? Doanh thu sách ghi khi giao có đúng không? | Khóa học ghi dần theo ngày; sách ghi khi giao |
+| Q-62 | Thuế suất GTGT của từng loại sách, khóa học và phí giao hàng là bao nhiêu? | Sách 5%, khóa học 10%, phí giao hàng 8% |
