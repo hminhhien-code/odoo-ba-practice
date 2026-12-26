@@ -14,7 +14,8 @@
 | `interviews/InterviewGuide-ChiHa_OdooAICourse_v0.1.docx` | – | Bộ câu hỏi phỏng vấn chị Đỗ Thanh Hà (bán hàng, chăm sóc khách hàng), dự kiến 28/12/2026 (OI-09). Chưa phỏng vấn |
 | `observations/odoo-system-and-pilot-results.md` | S6 | Hiện trạng hệ thống Odoo và kết quả bản thử khóa hạng B (anh Võ Minh Khôi, BA Team) |
 | `workshops/kickoff/` | – | Bộ slide kick-off, dàn ý slide và biên bản họp kick-off (bản khung) |
-| `sources/` | – | Nguồn bên ngoài, **không có trong git**: `sathachlaixe/`, sách và bài nghe Streamline, dữ liệu website `STREAMLINE-ENGLISH/`, PDF 600 câu hỏi sát hạch |
+| `sources/sathachlaixe/` | – | Dữ liệu câu hỏi lấy từ app sathachlaixe (github.com/vietgameplay/sathachlaixe, commit `da65a76`, không có giấy phép): `data/` và `imgs/questions/`, phần script dựng khóa lái xe cần |
+| `sources/` (phần còn lại) | – | Nguồn bên ngoài, **không có trong git**: sách và bài nghe Streamline, dữ liệu website `STREAMLINE-ENGLISH/`, PDF 600 câu hỏi sát hạch |
 
 Các nguồn còn lại mà BRD v0.7 trích không nằm ở đây:
 

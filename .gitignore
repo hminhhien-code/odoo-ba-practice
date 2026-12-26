@@ -2,8 +2,6 @@
 /OdooCE20/
 # Instructor's sample project (its own git repo), kept here only as a reference
 /Spec-Driven-Development/
-# Third-party question bank app (github.com/vietgameplay/sathachlaixe)
-/00-input/sources/sathachlaixe/
 # Streamline English Departures: book, audio and page scans are (c) Oxford University Press,
 # and the STREAMLINE-ENGLISH website source has no licence. Internal use only.
 /00-input/sources/1st_Steamline english Departures/
@@ -21,3 +19,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Codespaces: generated config, filestore and uploaded backups (.devcontainer/README.md)
+/.codespace-data/
+# Local backups made by .devcontainer/backup-local.ps1: customer data, never commit
+/codespace-backup/

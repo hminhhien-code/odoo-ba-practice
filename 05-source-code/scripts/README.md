@@ -16,7 +16,8 @@ Mỗi khóa có bài cấu trúc đề, bài luyện tập, bài ôn câu sai v�
 
 Nguồn số liệu:
 - **Câu điểm liệt:** theo phụ lục Công văn 2262/CSGT-P5, ghi sẵn trong script. Không lấy theo app, vì danh sách của app cho hạng A1, A, B1 bị sai.
-- **Bộ 250 câu (A1, A) và 300 câu (B1):** đọc từ `00-input/sources/sathachlaixe/js/pools.js`.
+- **Bộ 250 câu (A1, A) và 300 câu (B1):** ghi sẵn trong script (`BO_CAU_A`, `BO_CAU_B1`), chép từ hai mảng `A_ALL` và `B1_ALL` trong `sathachlaixe/js/pools.js`.
+- **Nội dung câu hỏi, đáp án, lời giải thích và ảnh:** đọc từ `sathachlaixe/data/questions.json` và `sathachlaixe/imgs/questions/`. Script chỉ cần hai mục này của sathachlaixe; các file HTML, `css/`, `js/` và các thư mục ảnh khác không dùng tới.
 - **Số câu theo chương:** khớp với báo chí dẫn Công văn 2262. Riêng hạng A1, A, B1, câu thứ tư của đề là "kỹ thuật lái xe hoặc cấu tạo sửa chữa", nên hai chương này được gộp làm một phần.
 
 ## Cách chạy
@@ -97,3 +98,76 @@ cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odo
 ```
 
 Chạy lại thì script chỉ thêm vào cuối khóa các khối chưa có (nhận biết theo tên phần `Unit AA–BB`). Khối đã có không bị đụng tới, nên tiến độ học viên được giữ. Muốn thêm unit 51–60 thì tạo `noi-dung-u51-60.json` cùng định dạng rồi chạy lại. Muốn sửa một khối đã dựng thì xóa phần đó (các bài của khối và phần ôn tập) cùng hai bài Khảo sát `Streamline Departures: luyện tập/kiểm tra unit AA–BB`, rồi chạy lại; khối được thêm lại ở cuối khóa nên cần sắp lại thứ tự.
+
+# Bán khóa Streamline English Departures (CR-02)
+
+`ban_khoa_streamline.py` cho khóa Streamline bán giá 10.000 đồng, trả bằng chuyển khoản, kế toán xác nhận đơn thì học viên mới vào học. Script bật phương thức chuyển khoản với tài khoản ngân hàng giả định `0000000000`, tạo sản phẩm khóa học (chưa tính thuế), đổi khóa sang "ghi danh khi thanh toán" và cho mọi người xem, tạo tài khoản kế toán thử `ketoan` và học viên thử `hocvien2`.
+
+Cài trước hai module `website_sale_slides` (có sẵn của Odoo) và `website_sale_slides_no_cod` (trong `custom_addons/`), rồi chạy:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\ban_khoa_streamline.py"
+```
+
+Chạy lại được: sản phẩm, tài khoản ngân hàng và người dùng đã có thì được dùng lại. Không chạy trên hệ thống thật khi chưa giải quyết bản quyền và chưa thay số tài khoản thật (BRD v0.8, CR-02).
+
+# Gỡ trung hòa bản thử và gửi email qua Mailtrap
+
+`streamline_elearning` là bản sao của `streamline_vn` đã bị Odoo trung hòa (neutralize). Vì vậy website hiện dòng "Cơ sở dữ liệu được vô hiệu hóa để kiểm thử", không gửi được email, và hầu hết tác vụ tự động (cron) bị tắt.
+
+`go_trung_hoa_elearning.py` gỡ trung hòa:
+- xóa cờ `database.is_neutralized`, và tắt hai view `web.neutralize_banner`, `website.neutralize_ribbon` hiện dòng thông báo,
+- xóa máy chủ thư giả "neutralization - disable emails",
+- bật hoặc tắt từng cron theo đúng trạng thái của cron cùng mã trong `streamline_vn`. Đã thử trên một bản sao: script bật 24 cron, trong đó có "Mail: Email Queue Manager", và giữ nguyên 3 cron chỉ có ở bản thử.
+
+Nhà cung cấp thanh toán vẫn ở chế độ thử. Script cần `streamline_vn` nằm trên cùng máy chủ PostgreSQL, và chạy lại được.
+
+Trên Codespaces:
+
+```bash
+bash .devcontainer/odoo.sh shell streamline_elearning < 05-source-code/scripts/go_trung_hoa_elearning.py
+```
+
+Ở máy local:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+cd "d:\tai-lieu-khoa-hoc\BAC\AI cho BA\Practice\OdooCE test\OdooCE20"
+cmd /c ".venv\Scripts\python.exe odoo-bin shell -c %LOCALAPPDATA%\odoo-local\odoo.conf -d streamline_elearning --no-http < ..\05-source-code\scripts\go_trung_hoa_elearning.py"
+```
+
+Chạy script khi Odoo đang chạy cũng được, nhưng phải khởi động lại Odoo thì dòng thông báo mới mất.
+
+Khôi phục lại `streamline_elearning` từ bản sao lưu (ví dụ `restore.sh --force`) sẽ đưa bản thử về trạng thái trung hòa. Khi đó chạy lại script.
+
+## Thêm Mailtrap
+
+Mailtrap (Email Testing) nhận mọi email Odoo gửi vào một hộp thư ảo, không email nào tới người thật.
+
+1. Tạo tài khoản ở mailtrap.io, vào **Email Testing → Inboxes → My Inbox → Integration → SMTP**. Ghi lại Host, Port, Username, Password.
+2. Trong Odoo (cổng 8070), đăng nhập `admin`, vào **Thiết lập → Thiết lập chung**, phần **Thảo luận**. Bật **Sử dụng Máy chủ email tùy chỉnh**, bấm **Máy chủ gửi Email**, rồi **Mới**. Có thể vào thẳng `/odoo/action-base.action_ir_mail_server_list`.
+3. Điền thông tin máy chủ:
+
+   | Ô | Giá trị |
+   |---|---|
+   | Tên | Mailtrap |
+   | Máy chủ SMTP | `sandbox.smtp.mailtrap.io` |
+   | Cổng SMTP | `2525`. Nếu không được, thử `587`. Codespaces có thể chặn cổng 25 |
+   | Mã hóa Kết nối | TLS (STARTTLS), chỉ mã hóa |
+   | Xác thực với | Tên đăng nhập |
+   | Tên đăng nhập, Mật khẩu | Lấy ở bước 1. Tự nhập, không dán vào tài liệu hay chat |
+
+4. Bấm **Kiểm tra kết nối**, rồi **Lưu**.
+5. Cũng ở **Thiết lập → Thiết lập chung → Thảo luận**, điền **Tên miền bí danh** là `streamline.vn` (gõ tên rồi chọn **Tạo**), rồi **Lưu**. Nếu bỏ qua bước này, những email không có người gửi sẽ báo lỗi "You must either provide a sender address" và không gửi được, ví dụ thông báo thứ hạng, huy hiệu. Khi có tên miền, Odoo gửi các email này từ `notifications@streamline.vn`. Mailtrap nhận mọi địa chỉ gửi nên không cần tên miền thật. Cả `streamline_vn` lẫn bản thử đều chưa đặt mục này.
+
+Khi máy chủ đã chạy, cron "Mail: Email Queue Manager" gửi các email đang chờ. Lúc thử có 8 email: thông báo huy hiệu, hoàn thành khóa, phân công đơn hàng. Muốn gửi ngay thì mở cron đó trong **Thiết lập → Kỹ thuật → Tác vụ đã lên lịch** (cần bật chế độ nhà phát triển) và bấm **Chạy thủ công**.
+
+Để thử, vào `/web/reset_password` và nhập `hocvien`, hoặc vào `/web/signup` tạo tài khoản học viên mới. Email sẽ hiện trong hộp thư Mailtrap. Đường link trong email phải bắt đầu bằng địa chỉ của codespace (`https://...-8070.app.github.dev`). Nếu link là `http://localhost:8069`, đăng nhập `admin` một lần rồi thử lại: Odoo tự cập nhật `web.base.url` khi quản trị viên đăng nhập.
+
+Đã thử toàn bộ quy trình ở máy, trên bản sao khôi phục từ cùng file dump với codespace, với một máy chủ SMTP thử thay cho Mailtrap:
+- sau script, dòng thông báo mất ở `/`, `/slides`, `/shop`, `/web/login`;
+- "Kiểm tra kết nối" thành công;
+- email "Đặt lại mật khẩu" tới đúng `store2@yopmail.com`, người gửi `hello@streamline.vn`;
+- cron gửi hết hàng đợi, chỉ trừ một email thiếu người gửi, và email đó gửi được sau khi đặt tên miền bí danh.
