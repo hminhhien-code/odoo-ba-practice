@@ -498,7 +498,7 @@
 1. **Cho trước** một câu trong lô, **khi** chọn "Sửa" mà để trống lý do, **thì** cột Kiểm tra ghi "Thiếu lý do".
 2. **Cho trước** một câu trong lô, **khi** chọn "Đạt" và điền ngày duyệt, **thì** cột Kiểm tra ghi "Xong".
 3. **Cho trước** người kiểm duyệt bấm vào ô câu hỏi, đáp án hoặc hình, **khi** gõ nội dung mới, **thì** bảng không cho sửa.
-4. **Cho trước** câu ở vòng 2 có lời giải thích vẫn chưa đạt, **khi** người kiểm duyệt viết vào cột "Lời giải thích viết lại" và chọn "Đạt", **thì** câu được tính là "Đạt".
+4. **Cho trước** câu đang ở vòng 2 trở đi và chỉ có lời giải thích chưa đạt, **khi** người kiểm duyệt viết vào cột "Lời giải thích viết lại" và chọn "Đạt", **thì** câu được tính là "Đạt".
 
 #### US-031. Theo dõi trạng thái và số vòng sửa
 
