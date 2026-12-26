@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="product_category_book" model="product.category">
+        <field name="name">Books</field>
+    </record>
+
+    <record id="product_category_course" model="product.category">
+        <field name="name">Online Courses</field>
+    </record>
+
+</odoo>

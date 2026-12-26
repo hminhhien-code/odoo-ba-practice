@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.course.sale.accounting</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <button name="payment_action_capture" position="before">
+                <button name="action_confirm_payment_received" type="object" class="btn-primary"
+                        string="Payment Received"
+                        confirm="Confirm that the full amount of this order is in the bank account?"
+                        groups="account.group_account_invoice"
+                        invisible="not has_payment_to_confirm"/>
+            </button>
+        </field>
+    </record>
+
+</odoo>

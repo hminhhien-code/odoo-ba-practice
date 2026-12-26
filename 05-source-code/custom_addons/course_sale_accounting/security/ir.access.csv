@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_payment_settlement_accountant,payment.settlement.accountant,payment.settlement,account.group_account_user,crud,
+access_trial_balance_readonly,trial.balance.readonly,trial.balance,account.group_account_readonly,crud,
+access_trial_balance_line_readonly,trial.balance.line.readonly,trial.balance.line,account.group_account_readonly,crud,
