@@ -1,0 +1,58 @@
+@startuml StateDiagram-CauHoi_OdooAICourse_v0.2
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam state {
+  BackgroundColor #E8F1FB
+  BorderColor #0953A7
+  ArrowColor #0953A7
+}
+skinparam note {
+  BackgroundColor #FEFFDD
+  BorderColor #999999
+}
+title Sơ đồ trạng thái: Vòng đời một câu hỏi, v0.2
+
+state "Nháp" as Nhap
+state "Chờ duyệt" as ChoDuyet
+state "Cần sửa" as CanSua
+state "Đạt" as Dat
+state "Trên bản thử" as BanThu
+state "Công khai" as CongKhai
+
+[*] --> Nhap : T01 AI tạo dữ liệu câu\nvà nháp lời giải thích\n[luật chấm đã được xác nhận]
+Nhap --> ChoDuyet : T02 gửi lô\n[lô <= 100 câu]
+ChoDuyet --> Dat : T03 duyệt\n[đủ 5 tiêu chí]
+ChoDuyet --> CanSua : T04 duyệt, ghi lý do\n[chưa đạt; vòng 1, hoặc có lỗi\nở câu hỏi, đáp án, hình]
+ChoDuyet --> Dat : T06 duyệt\n[chưa đạt; vòng >= 2,\nchỉ lỗi ở lời giải thích]\n/ thầy Phúc viết lại lời giải thích
+CanSua --> ChoDuyet : T05 gửi duyệt lại
+Dat --> ChoDuyet : T12 nội dung bị sửa
+Dat --> BanThu : T08 nhập lên bản thử\n[lô không còn câu chưa Đạt]
+BanThu --> CanSua : T11 làm thử\n[câu có lỗi]
+BanThu --> CanSua : T13 sponsor không duyệt\n[câu bị nêu lỗi]
+BanThu --> CongKhai : T09 sponsor duyệt ra mắt
+CongKhai --> [*] : T10 thay bằng bản mới
+
+note right of ChoDuyet
+  Mỗi lần thầy Phúc duyệt
+  (T03, T04, T06) là một vòng.
+  Điều kiện [ ] của T03, T04, T06
+  loại trừ nhau và
+  phủ hết mọi trường hợp.
+end note
+
+note right of BanThu
+  T11, T13 là phương án BA (OI-06).
+  Câu không có lỗi giữ nguyên;
+  khóa chưa công khai.
+  Sponsor không duyệt mà không
+  nêu câu nào lỗi: TBD (Q-08).
+end note
+
+note right of CongKhai
+  Khi quy định đổi, bản mới đi lại
+  từ Nháp. Bản cũ vẫn công khai
+  cho tới khi được thay.
+end note
+@enduml

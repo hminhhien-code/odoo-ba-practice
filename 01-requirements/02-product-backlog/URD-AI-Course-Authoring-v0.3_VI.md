@@ -2,7 +2,7 @@
 
 **Phiên bản:** 0.3 | **Trạng thái:** Bản nháp, chờ góp ý | **Tác giả:** BA Team | **Ngày:** 2026-12-23 | **Sponsor:** Lê Hoàng Nam
 
-> **Cách đọc.** BRD v0.8 nói **doanh nghiệp cần gì và vì sao**. URD này nói **từng nhóm người dùng cần làm được gì**, theo ngôn ngữ của người dùng. Tài liệu không mô tả màn hình, trường dữ liệu hay cách cài đặt Odoo; các chi tiết đó để cho SRS.
+> **Cách đọc.** BRD v0.9 nói **doanh nghiệp cần gì và vì sao**. URD này nói **từng nhóm người dùng cần làm được gì**, theo ngôn ngữ của người dùng. Tài liệu không mô tả màn hình, trường dữ liệu hay cách cài đặt Odoo; các chi tiết đó để cho SRS.
 >
 > Ký hiệu:
 > - `[Cần xác nhận với <người>]`: chưa có người có thẩm quyền xác nhận.
@@ -25,7 +25,7 @@
 
 | ID | Nguồn | Ghi chú |
 |---|---|---|
-| BRD | `BRD-AI-Course-Authoring-v0.8_VI.md` | Mã BR-, SR-, POL-, OI-, A-, R- trong URD này là mã của BRD |
+| BRD | `BRD-AI-Course-Authoring-v0.9_VI.md` | Mã BR-, SR-, POL-, OI-, A-, R- trong URD này là mã của BRD |
 | S4 | `sponsor-interview.md` (anh Nam) | Phạm vi, báo cáo tuần, quyền sở hữu nội dung |
 | S5 | `content-expert-interview.md` (thầy Phúc) | Tiêu chí duyệt, nhu cầu người duyệt và học viên (§5–§8) |
 | S6 | `odoo-system-and-pilot-results.md` | Odoo làm được gì; kết quả bản thử |

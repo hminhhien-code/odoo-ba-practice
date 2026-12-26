@@ -2,7 +2,7 @@
 
 **Phiên bản:** 0.4 | **Trạng thái:** Bản nháp, chờ góp ý | **Tác giả:** BA Team | **Ngày:** 2026-12-23
 
-> **Cách đọc.** BRD v0.8 nói doanh nghiệp cần gì, URD v0.3 nói người dùng cần làm được gì. SRS này nói **hệ thống phải làm gì và làm tốt tới mức nào**, đủ để anh Khôi cấu hình, lập trình viên viết module, và người kiểm thử viết kịch bản.
+> **Cách đọc.** BRD v0.9 nói doanh nghiệp cần gì, URD v0.3 nói người dùng cần làm được gì. SRS này nói **hệ thống phải làm gì và làm tốt tới mức nào**, đủ để anh Khôi cấu hình, lập trình viên viết module, và người kiểm thử viết kịch bản.
 >
 > Ký hiệu:
 > - **[Bản thử: đạt]**: đã chạy đúng trên `streamline_elearning` ngày 20/12/2026, có kiểm thử tự động hoặc kiểm tra tay.
@@ -23,7 +23,7 @@
 | 0.3 | 2026-12-22 | BA Team | Theo góp ý của giảng viên: Odoo là hệ thống nội bộ (back-office), nay mở cho học viên bên ngoài nên phải nói rõ phân quyền. <br>- Thêm mục 3.11 (người dùng và phân quyền): loại tài khoản, 7 vai trò, ma trận quyền, FR-ROL-01 đến 11, lưu ý dùng chung hệ thống với shop. <br>- NFR-06: trỏ tới FR-ROL-05, 10. <br>- Mục 5.3, 8, 9 (thêm OI-SRS-07 đến 10) và Phụ lục A: cập nhật theo mục 3.11 | Chưa duyệt |
 | 0.4 | 2026-12-23 | BA Team | Theo CR-02 của BRD v0.8: bán khóa tiếng Anh Streamline English Departures giá 10.000 đồng, trả bằng chuyển khoản, kế toán xác nhận thì học viên mới vào học. <br>- Thêm mục 3.12 (bán khóa thu phí): FR-PAY-01 đến 12, ghi kết quả chạy thử. <br>- Mục 3.11: thêm vai trò ROL-KT (kế toán), thêm cột và dòng vào ma trận quyền. <br>- Mục 1.1, 2.1, 2.2, 2.3 (RB-06; sửa đường dẫn sau khi sắp xếp lại repo), 5.1, 5.3, 6 (IF-07, IF-08), 7 (NFR-14), 8, 9 (OI-SRS-11 đến 13), Phụ lục A. <br>- Cùng ngày: truy vết FR-PAY về UR của URD v0.3, đóng OI-SRS-12. <br>- Cùng ngày: thêm FR-PAY-13 và OI-SRS-14 (khách vãng lai mua khóa không đăng nhập; chọn xử lý tay) | Chưa duyệt |
 
-**Tài liệu liên quan:** `BRD-AI-Course-Authoring-v0.8_VI.md`, `URD-AI-Course-Authoring-v0.3_VI.md`, `odoo-system-and-pilot-results.md` (S6), `content-expert-interview.md` (S5), `05-source-code/scripts/README.md`, mã nguồn trong `05-source-code/custom_addons/`.
+**Tài liệu liên quan:** `BRD-AI-Course-Authoring-v0.9_VI.md`, `URD-AI-Course-Authoring-v0.3_VI.md`, `odoo-system-and-pilot-results.md` (S6), `content-expert-interview.md` (S5), `05-source-code/scripts/README.md`, mã nguồn trong `05-source-code/custom_addons/`.
 
 ## 1. Giới thiệu
 
@@ -396,9 +396,9 @@ Chứng minh: sai câu điểm liệt thì mất `L = N_sai + 1` điểm, nhiề
 
 ### 4.5 Trạng thái của một câu hỏi
 
-Đáp ứng UR-34. Tên trạng thái và các chuyển đổi T07, T11, T12 là `[Phương án BA]`. Bảng chuyển đổi đầy đủ: `StateDiagram/StateDiagram-CauHoi_OdooAICourse_v0.1.md`.
+Đáp ứng UR-34. Tên trạng thái và các chuyển đổi T06, T11, T12, T13 là `[Phương án BA]`. Bảng chuyển đổi đầy đủ: `state-diagrams/StateDiagram-CauHoi_OdooAICourse_v0.2.md`.
 
-![Vòng đời một câu hỏi](StateDiagram/StateDiagram-CauHoi_OdooAICourse_v0.1.png)
+![Vòng đời một câu hỏi](state-diagrams/StateDiagram-CauHoi_OdooAICourse_v0.2.png)
 
 ## 5. Yêu cầu dữ liệu
 
@@ -435,7 +435,7 @@ Mỗi lô một tệp, một câu một dòng (S5 §8):
 | Lời giải thích | AI soạn, chị Trang xem | Có |
 | Kết quả (Đạt / Sửa) | Thầy Phúc | Có |
 | Lý do | Thầy Phúc | Khi "Sửa" |
-| Lời giải thích viết lại `[Phương án BA]` | Thầy Phúc | Khi vòng 2 mà lời giải thích vẫn chưa đạt |
+| Lời giải thích viết lại `[Phương án BA]` | Thầy Phúc | Khi từ vòng 2 trở đi mà chỉ lời giải thích chưa đạt (chuyển đổi T06 ở mục 4.5) |
 | Người duyệt, ngày duyệt, vòng | Thầy Phúc / công cụ | Có |
 
 ### 5.3 Lưu giữ và quyền sở hữu
@@ -459,7 +459,7 @@ Mỗi lô một tệp, một câu một dòng (S5 §8):
 
 ### 6.1 Wireframe
 
-Mô tả thành phần của từng màn hình: `Wireframe/Wireframe_OdooAICourse_v0.1.md`.
+Mô tả thành phần của từng màn hình: `../../03-ui-prototype/Wireframe_OdooAICourse_v0.1.md`.
 
 | ID | Màn hình | Yêu cầu |
 |---|---|---|
